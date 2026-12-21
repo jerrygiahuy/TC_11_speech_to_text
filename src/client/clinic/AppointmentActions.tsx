@@ -23,7 +23,7 @@ export function AppointmentActions({ item, returnTo }: { item: AppointmentItem; 
         {!item.has_prior_encounter && <span className="text-[13px] text-muted">Chưa có lịch sử khám</span>}
       </div>
       {item.can_open ? (
-        <OpenAppointmentButton appointmentId={appointment.id} label={label} />
+        <OpenAppointmentButton appointmentId={appointment.id} label={label} returnTo={returnTo} />
       ) : (
         <p className="text-[11px] text-muted">{openReasonText(item.open_reason)}</p>
       )}

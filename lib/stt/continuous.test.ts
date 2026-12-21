@@ -71,12 +71,12 @@ test("backlog auto-stop preserves overflow and flush ordering and ends exactly o
     onResult: () => {}, onError: (error) => errors.push((error as Error).message),
     onElapsed: () => {}, onPending: () => {}, onStopping: () => {}, onStopped: () => { stopped++; },
   }, async () => pipeline);
-  for (let i = 1; i <= 14; i++) pipeline.onChunk?.(new Int16Array(80000).fill(1000 + i));
+  for (let i = 1; i <= 38; i++) pipeline.onChunk?.(new Int16Array(80000).fill(1000 + i));
   await new Promise((resolve) => setTimeout(resolve, 0));
   assert.equal(closed, true);
   assert.deepEqual(errors, ["STT_BACKLOG"]);
   release();
   await capture.stop();
-  assert.deepEqual(output, [...Array.from({ length: 14 }, (_, i) => 1001 + i), 99]);
+  assert.deepEqual(output, [...Array.from({ length: 38 }, (_, i) => 1001 + i), 99]);
   assert.equal(stopped, 1);
 });

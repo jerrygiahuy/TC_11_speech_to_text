@@ -23,7 +23,8 @@
     "tao-du-lieu-tim-mach": "tsx --conditions=react-server scripts/tao-du-lieu-tim-mach.ts",
     "eval-giong-noi": "tsx --conditions=react-server scripts/eval-giong-noi.ts",
     "thu-che-pii": "tsx --conditions=react-server scripts/thu-che-pii.ts",
-    "eval-pii": "tsx --conditions=react-server scripts/eval-pii.ts"
+    "eval-pii": "tsx --conditions=react-server scripts/eval-pii.ts",
+    "cham-kich-ban": "tsx --conditions=react-server scripts/cham-kich-ban.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.6.0",

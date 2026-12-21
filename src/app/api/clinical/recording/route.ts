@@ -14,6 +14,7 @@ const action = z.enum(["start", "heartbeat", "finalize", "content", "recover"]);
  * vì trường `action` ở cấp ngoài đã dùng để chọn thao tác.
  */
 export async function POST(request: Request) {
+  let nguCanh = "recording";
   try {
     assertLocalDemoRequest(request);
     const text = await request.text();
@@ -22,6 +23,7 @@ export async function POST(request: Request) {
     try { value = JSON.parse(text); } catch { throw new ClinicalError("JSON không hợp lệ.", 400); }
     const { action: name, content_action: contentAction, ...rest } = z.object({ action, content_action: z.enum(["invalidate", "attach_reviewed", "discard"]).optional() }).passthrough().parse(value);
     const payload = name === "content" ? { ...rest, action: contentAction } : rest;
+    nguCanh = `recording:${name}`;
     const actor = getDemoClinicalActor();
     const result = name === "start" ? startRecording(actor, payload as never)
       : name === "heartbeat" ? heartbeatRecording(actor, payload as never)
@@ -29,5 +31,5 @@ export async function POST(request: Request) {
       : name === "content" ? updateRecordingContent(actor, payload as never)
       : (recoverInterruptedRecordings(actor, z.string().min(1).max(128).parse((payload as { device_id?: unknown }).device_id)), { ok: true });
     return Response.json(result, { headers: { "Cache-Control": "no-store" } });
-  } catch (error) { return clinicalResponse(error); }
+  } catch (error) { return clinicalResponse(error, nguCanh); }
 }

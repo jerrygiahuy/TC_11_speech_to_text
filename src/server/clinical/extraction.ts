@@ -19,6 +19,8 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{1
 const directoryDefault = () => path.join(/*turbopackIgnore: true*/ process.cwd(), "data", "clinical");
 const inflight = new Map<string, Promise<ClinicalExtraction>>();
 const cache = new Map<string, string>();
+/** Xóa cache lượt AI trong bộ nhớ (dùng khi reset dữ liệu eForm). */
+export function clearExtractionCache() { cache.clear(); }
 const normalize = (value: string) => value.normalize("NFC").toLocaleLowerCase("vi").replace(/\s+/gu, " ").trim();
 const fail = () => { throw new ClinicalError("Kết quả AI không đạt kiểm tra cấu trúc, bằng chứng hoặc phạm vi. Hãy kiểm tra lời nói và thử lại.", 422); };
 const NUMBER_WORDS = ["không", "một", "hai", "ba", "bốn", "năm", "sáu", "bảy", "tám", "chín", "mười"];
@@ -355,7 +357,7 @@ export function mockClinicalExtraction(transcript: Transcript, context?: MockCon
       if (!nhan || (nhan[2] && segment.vai_tro !== "bac_si")) return;
       const batDau = match.index!, giuaDau = batDau + match[0].length, ketThuc = dau[i + 1]?.index ?? segment.text.length;
       const gia = segment.text.slice(giuaDau, ketThuc).trim();
-      const trichDoan = segment.text.slice(batDau, giuaDau + gia.length).trim();
+      const trichDoan = segment.text.slice(batDau, ketThuc).trim();
       daLay.push([batDau, ketThuc]);
       ghiMuc(nhan[1], gia, trichDoan);
     });

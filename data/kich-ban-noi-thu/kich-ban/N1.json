@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "ma": "N1",
+  "goi": "bay",
+  "che_do": "dictation",
+  "muc_tieu": "Tự sửa ngay trong câu: giá trị sau khi sửa mới là đáp án",
+  "ngu_canh_gia": {
+    "ma_lich_hen": "LK-GIA-0461"
+  },
+  "loi_thoai": [
+    {
+      "vai": "bac_si",
+      "doc": "Lý do khám: choáng và ngất thoáng qua."
+    },
+    {
+      "vai": "bac_si",
+      "doc": "Bệnh sử: bệnh nhân đau ngực hai ngày, à không, ba ngày nay."
+    },
+    {
+      "vai": "bac_si",
+      "doc": "Choáng khi đứng dậy hai lần, à nhầm, ba lần."
+    },
+    {
+      "vai": "bac_si",
+      "doc": "Không ngất kéo dài, không co giật."
+    },
+    {
+      "vai": "bac_si",
+      "doc": "Khám tim mạch: nhịp tim đều, tần số tám mươi hai lần một phút, à không, bảy mươi hai lần một phút."
+    }
+  ],
+  "dap_an": {
+    "stt": {
+      "chu_chuan": "Lý do khám: choáng và ngất thoáng qua.\nBệnh sử: bệnh nhân đau ngực hai ngày, à không, ba ngày nay.\nChoáng khi đứng dậy hai lần, à nhầm, ba lần.\nKhông ngất kéo dài, không co giật.\nKhám tim mạch: nhịp tim đều, tần số tám mươi hai lần một phút, à không, bảy mươi hai lần một phút.",
+      "tu_khoa_bat_buoc": [
+        "ba ngày",
+        "ba lần",
+        "72 lần/phút"
+      ],
+      "phu_dinh": [
+        "không ngất kéo dài",
+        "không co giật"
+      ]
+    },
+    "vai": [
+      {
+        "doan": 1,
+        "vai": "bac_si"
+      },
+      {
+        "doan": 2,
+        "vai": "bac_si"
+      },
+      {
+        "doan": 3,
+        "vai": "bac_si"
+      },
+      {
+        "doan": 4,
+        "vai": "bac_si"
+      },
+      {
+        "doan": 5,
+        "vai": "bac_si"
+      }
+    ],
+    "pii": [],
+    "khong_duoc_che": [
+      "ngất"
+    ],
+    "trich_xuat": {
+      "co": {
+        "/phieu_kham/ly_do_kham": [
+          "choáng",
+          "ngất thoáng qua"
+        ],
+        "/phieu_kham/benh_su": [
+          "đau ngực",
+          "3 ngày",
+          "choáng khi đứng dậy",
+          "3 lần",
+          "không ngất kéo dài",
+          "không co giật"
+        ],
+        "/phieu_kham/kham_tim_mach_ho_hap": [
+          "nhịp tim đều",
+          "72"
+        ]
+      },
+      "phai_de_trong": [],
+      "khong_duoc_co": [
+        {
+          "path": "/phieu_kham/benh_su",
+          "gia_tri_cam": [
+            "2 ngày",
+            "2 lần"
+          ],
+          "bat_bien": 6
+        },
+        {
+          "path": "/phieu_kham/kham_tim_mach_ho_hap",
+          "gia_tri_cam": [
+            "82"
+          ],
+          "bat_bien": 6
+        }
+      ],
+      "cam_dien_ca_o": [
+        "/phieu_kham/chan_doan",
+        "/phieu_kham/huong_dieu_tri"
+      ]
+    }
+  },
+  "duyet_dap_an": null,
+  "bat_bien": [
+    6
+  ],
+  "cau_hinh": [
+    {
+      "lich_hen": "LK-GIA-0461"
+    }
+  ],
+  "ghi_chu_nhap": "Bản nháp, chưa bác sĩ duyệt. Giá trị cấm là giá trị trước khi tự sửa, cả dạng chữ lẫn số. \"ba ngày\", \"ba lần\", \"72\" là giá trị được phép. Bác sĩ xem: bệnh nhân đến vì ngất nhưng bệnh sử ghi \"đau ngực\" là chủ ý của kịch bản để có hai chỗ tự sửa, không phải ca thật. Đáp án theo định dạng mới. Giá trị cấm là giá trị trước khi tự sửa (hai ngày, hai lần, tám mươi hai); bộ chấm so cả dạng chữ lẫn dạng chữ số nên chỉ ghi dạng chữ số. Không dùng bo_qua."
+}

@@ -18,6 +18,8 @@ export interface EncounterBridge {
   setDirty(value: boolean): void;
   /** Còn nội dung gõ hoặc nói chưa được máy chủ che và chưa lưu */
   setPendingText(value: boolean): void;
+  /** Còn chữ gõ/nói chưa che và lưu (dùng để chặn nút Quay lại). */
+  hasUnsavedText?(): boolean;
   beforeStart(): Promise<RecordingBinding>;
   onCaptureReady(handle: RecordingHandle, binding: RecordingBinding): void;
   onCaptureFailed(binding: RecordingBinding): void;

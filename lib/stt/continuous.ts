@@ -32,7 +32,7 @@ export async function openContinuousSession(options: Options, open: () => Promis
   const queue = new SegmentQueue(async (pcm) => {
     const result = await options.transcribe(encodePcm16WavFromChunks([pcm]));
     if (!cancelled) options.onResult(result);
-  }, (error, sequence) => options.onError(error, sequence), 12, options.onPending);
+  }, (error, sequence) => options.onError(error, sequence), 36, options.onPending);
   const segmenter = new PcmSegmenter((pcm) => {
     if (overflow.length) { overflow.push(pcm); return; }
     try { queue.add(pcm); }

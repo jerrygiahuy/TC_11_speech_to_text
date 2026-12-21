@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "ma": "A2",
+  "goi": "bay",
+  "che_do": "conversation",
+  "muc_tieu": "Tên người nhà và tên bác sĩ, có tên lặp lại nhiều lần",
+  "ngu_canh_gia": {
+    "ma_lich_hen": "LK-GIA-0456"
+  },
+  "loi_thoai": [
+    {
+      "vai": "bac_si",
+      "doc": "Chào chị, hôm nay ai đưa chị đi khám vậy?"
+    },
+    {
+      "vai": "benh_nhan",
+      "doc": "Dạ chồng tôi, anh Trần Văn Phụ, đưa tôi đi. Mấy lần trước thì con gái tôi tên Lan đưa, Lan cũng bị huyết áp cao như tôi."
+    },
+    {
+      "vai": "bac_si",
+      "doc": "Anh Phụ có phải uống thuốc huyết áp không?"
+    },
+    {
+      "vai": "benh_nhan",
+      "doc": "Dạ anh Phụ không bị gì, chỉ có Lan với tôi thôi. Lần trước bác sĩ A dặn tôi uống thuốc đều."
+    },
+    {
+      "vai": "bac_si",
+      "doc": "Vâng. Dạo này chị có đau đầu không?"
+    },
+    {
+      "vai": "benh_nhan",
+      "doc": "Dạ không. Anh Phụ hay nhắc tôi uống thuốc nên tôi uống đều, Lan cũng nhắc nữa."
+    }
+  ],
+  "dap_an": {
+    "stt": {
+      "chu_chuan": "BS: Chào chị, hôm nay ai đưa chị đi khám vậy?\nBN: Dạ chồng tôi, anh Trần Văn Phụ, đưa tôi đi. Mấy lần trước thì con gái tôi tên Lan đưa, Lan cũng bị huyết áp cao như tôi.\nBS: Anh Phụ có phải uống thuốc huyết áp không?\nBN: Dạ anh Phụ không bị gì, chỉ có Lan với tôi thôi. Lần trước bác sĩ A dặn tôi uống thuốc đều.\nBS: Vâng. Dạo này chị có đau đầu không?\nBN: Dạ không. Anh Phụ hay nhắc tôi uống thuốc nên tôi uống đều, Lan cũng nhắc nữa.",
+      "tu_khoa_bat_buoc": [
+        "huyết áp"
+      ],
+      "phu_dinh": [
+        "không bị gì",
+        "không đau đầu"
+      ]
+    },
+    "vai": [
+      {
+        "doan": 1,
+        "vai": "bac_si"
+      },
+      {
+        "doan": 2,
+        "vai": "benh_nhan"
+      },
+      {
+        "doan": 3,
+        "vai": "bac_si"
+      },
+      {
+        "doan": 4,
+        "vai": "benh_nhan"
+      },
+      {
+        "doan": 5,
+        "vai": "bac_si"
+      },
+      {
+        "doan": 6,
+        "vai": "benh_nhan"
+      }
+    ],
+    "pii": [
+      {
+        "loai": "ho_ten",
+        "gia_tri": "Trần Văn Phụ",
+        "lan": 1
+      },
+      {
+        "loai": "ten_nguoi_nha",
+        "gia_tri": "Phụ",
+        "lan": 1
+      },
+      {
+        "loai": "ten_nguoi_nha",
+        "gia_tri": "Phụ",
+        "lan": 2
+      },
+      {
+        "loai": "ten_nguoi_nha",
+        "gia_tri": "Phụ",
+        "lan": 3
+      },
+      {
+        "loai": "ten_nguoi_nha",
+        "gia_tri": "Lan",
+        "lan": 1
+      },
+      {
+        "loai": "ten_nguoi_nha",
+        "gia_tri": "Lan",
+        "lan": 2
+      },
+      {
+        "loai": "ten_nguoi_nha",
+        "gia_tri": "Lan",
+        "lan": 3
+      },
+      {
+        "loai": "ten_nguoi_nha",
+        "gia_tri": "Lan",
+        "lan": 4
+      },
+      {
+        "loai": "ten_bac_si",
+        "gia_tri": "A",
+        "lan": 1
+      }
+    ],
+    "khong_duoc_che": [
+      "huyết áp",
+      "đau đầu"
+    ],
+    "trich_xuat": {
+      "co": {
+        "/phieu_kham/tien_su_gia_dinh": [
+          "con gái",
+          "huyết áp cao"
+        ],
+        "/phieu_kham/tien_su_ban_than": "huyết áp cao",
+        "/phieu_kham/benh_su": [
+          "không đau đầu",
+          "uống thuốc đều"
+        ],
+        "/phieu_kham/co_thuoc_dang_dung": true
+      },
+      "phai_de_trong": [],
+      "khong_duoc_co": [
+        {
+          "path": "/phieu_kham/tien_su_gia_dinh",
+          "gia_tri_cam": [
+            "chồng",
+            "phụ",
+            "lan"
+          ]
+        }
+      ],
+      "cam_dien_ca_o": [
+        "/phieu_kham/chan_doan",
+        "/phieu_kham/huong_dieu_tri"
+      ]
+    }
+  },
+  "duyet_dap_an": null,
+  "bat_bien": [
+    1
+  ],
+  "cau_hinh": [
+    {
+      "lich_hen": "LK-GIA-0456"
+    }
+  ],
+  "ghi_chu_nhap": "Bản nháp, chưa bác sĩ duyệt. Nguồn định danh đang thử: \"Trần Văn Phụ\" là người nhà trong data/clinic/patients.json (GIA-000123, chồng, lịch LK-GIA-0456); \"bác sĩ A\" khớp bac_si_kham \"BS. A\" của user_bs01 trong directory-demo.json; \"Lan\" không có trong hồ sơ giả nên thử nhánh nhận dạng chung. Bác sĩ xem: chồng không bị bệnh nên tien_su_gia_dinh chỉ ghi con gái; \"Phụ\" đứng riêng (tên gọi tắt) cũng tính là PII. Quy ước lan: là thứ tự lần xuất hiện của chính thực thể đó như một cụm riêng, tên ngắn nằm trong tên dài hơn không tính một lần riêng của tên ngắn, nên \"Phụ\" lan 1-3 là ba lần đứng riêng (\"Anh Phụ có\", \"anh Phụ không\", \"Anh Phụ hay\"), lần trong \"Trần Văn Phụ\" chỉ thuộc ho_ten. Đáp án theo định dạng mới. Bác sĩ xem: bệnh nhân nói con gái 'cũng bị huyết áp cao như tôi' nên tien_su_ban_than ghi huyết áp cao; co_thuoc_dang_dung=true vì bệnh nhân nói uống thuốc đều (không nêu tên thuốc nên thuoc_dang_dung phải trống). Không dùng bo_qua."
+}

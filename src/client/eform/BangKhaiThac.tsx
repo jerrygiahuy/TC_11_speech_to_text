@@ -6,6 +6,20 @@ import { BTN_AI, BTN_OUTLINE, SourceBadge, TD, TH, inputClass } from "@/client/e
 import { tomTatLichSu, type KetQuaTomTat } from "@/shared/eform/tom-tat";
 import type { DongLichSu, DongThuocLichSu } from "@/shared/eform/types";
 
+/** Đổi "dd/mm/yyyy" hoặc "HH:mm dd/mm/yyyy" thành số để xếp dòng mới nhất lên trên; không đọc được thì coi như 0 */
+function thoiDiem(ngay: string): number {
+  const m = ngay.match(/(?:(\d{1,2}):(\d{2})\s+)?(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  if (!m) return 0;
+  return new Date(Number(m[5]), Number(m[4]) - 1, Number(m[3]), Number(m[1] ?? 0), Number(m[2] ?? 0)).getTime();
+}
+
+const moiNhatTruoc = <T extends { ngay: string }>(rows: T[]): T[] => [...rows].sort((a, b) => thoiDiem(b.ngay) - thoiDiem(a.ngay));
+
+/** Bảng nằm trong khung viền bo, đầu bảng xám nhạt */
+const KHUNG_BANG = "overflow-x-auto rounded-lg border border-emr-khung";
+const NUT_COPY =
+  "rounded-sm border border-ef-vien bg-white px-2 py-0.5 text-xs font-medium text-ef-chu hover:bg-ef-nen focus-visible:outline-2 focus-visible:outline-ef-xanh";
+
 interface Props {
   targetId: string;
   targetLabel: string;
@@ -13,7 +27,8 @@ interface Props {
   columnLabel?: string;
 }
 
-export function LichSuBlock({ targetId, targetLabel, rows, columnLabel = "Nội dung" }: Props) {
+/** Bảng "Thông tin khai thác" tiền sử, bệnh sử: mỗi dòng một nút Copy, dòng mới nhất ở trên, kèm ✨ AI tóm tắt */
+export function BangLichSu({ targetId, targetLabel, rows, columnLabel = "Nội dung" }: Props) {
   const { data, append, notify } = useEform();
   const [ketQua, setKetQua] = useState<KetQuaTomTat | null>(null);
   const [draft, setDraft] = useState("");
@@ -69,26 +84,28 @@ export function LichSuBlock({ targetId, targetLabel, rows, columnLabel = "Nội 
         </div>
       )}
 
-      <div className="overflow-x-auto rounded-md border border-ef-vien">
-        <table className="w-full min-w-[32rem] border-collapse text-[13px]">
+      <div className={KHUNG_BANG}>
+        <table className="w-full min-w-[34rem] border-collapse text-[13px]">
           <thead>
             <tr>
               <th className={`${TH} whitespace-nowrap`}>Ngày khám</th>
-              <th className={`${TH} whitespace-nowrap`}>Bác sĩ</th>
-              <th className={`${TH} whitespace-nowrap`}>Khoa phòng</th>
+              <th className={`${TH} whitespace-nowrap`}>Bác sĩ khám</th>
+              <th className={`${TH} whitespace-nowrap`}>Khoa</th>
               <th className={TH}>{columnLabel}</th>
-              <th className={TH} />
+              <th className={`${TH} text-center`}><span className="sr-only">Sao chép</span></th>
             </tr>
           </thead>
           <tbody>
-            {rows.map((row) => (
+            {moiNhatTruoc(rows).map((row) => (
               <tr key={`${row.ngay}-${row.noi_dung}`} className="[&:last-child>td]:border-b-0">
                 <td className={`${TD} whitespace-nowrap tabular-nums`}>{row.ngay}</td>
-                <td className={`${TD} whitespace-nowrap`}>{row.bac_si}</td>
+                <td className={`${TD} whitespace-nowrap`}>
+                  {row.bac_si} <span aria-hidden title="Thông tin bác sĩ khám" className="text-ef-xanh">ⓘ</span>
+                </td>
                 <td className={`${TD} whitespace-nowrap`}>{row.khoa}</td>
                 <td className={TD}>{row.noi_dung}</td>
-                <td className={`${TD} text-right`}>
-                  <button type="button" className={BTN_OUTLINE} onClick={() => append(targetId, row.noi_dung, "cu")}>
+                <td className={`${TD} text-center`}>
+                  <button type="button" aria-label={`Copy ${row.ngay}`} className={NUT_COPY} onClick={() => append(targetId, row.noi_dung, "cu")}>
                     Copy
                   </button>
                 </td>
@@ -101,8 +118,8 @@ export function LichSuBlock({ targetId, targetLabel, rows, columnLabel = "Nội 
   );
 }
 
-/** Thông tin khai thác các thuốc đã dùng trên hệ thống (bảng Excel lich_su_thuoc). Copy thêm dòng vào danh sách thuốc đang dùng. */
-export function LichSuThuoc({ onCopy }: { onCopy: (row: DongThuocLichSu) => void }) {
+/** Thông tin khai thác các thuốc đã dùng trên hệ thống: vùng cuộn dọc riêng (cao tối đa khoảng 6 dòng). Copy thêm dòng vào danh sách thuốc đang dùng. */
+export function BangThuocDaDung({ onCopy }: { onCopy: (row: DongThuocLichSu) => void }) {
   const { data } = useEform();
   const rows = data.ca.lich_su.thuoc;
   if (rows.length === 0) return null;
@@ -112,26 +129,26 @@ export function LichSuThuoc({ onCopy }: { onCopy: (row: DongThuocLichSu) => void
         <span className="text-xs font-semibold text-ef-phu">Thông tin khai thác các thuốc đã dùng trên hệ thống</span>
         <SourceBadge nguon="cu" />
       </div>
-      <div className="overflow-x-auto rounded-md border border-ef-vien">
+      <div className={`${KHUNG_BANG} max-h-64 overflow-y-auto`}>
         <table className="w-full min-w-[32rem] border-collapse text-[13px]">
-          <thead>
+          <thead className="sticky top-0">
             <tr>
-              <th className={`${TH} whitespace-nowrap`}>Ngày</th>
               <th className={TH}>Tên thuốc</th>
               <th className={TH}>Liều</th>
               <th className={TH}>Đường dùng</th>
-              <th className={TH} />
+              <th className={`${TH} whitespace-nowrap`}>Ngày</th>
+              <th className={`${TH} text-center`}><span className="sr-only">Sao chép</span></th>
             </tr>
           </thead>
           <tbody>
-            {rows.map((row) => (
+            {moiNhatTruoc(rows).map((row) => (
               <tr key={`${row.ngay}-${row.ten_thuoc}`} className="[&:last-child>td]:border-b-0">
-                <td className={`${TD} whitespace-nowrap tabular-nums`}>{row.ngay}</td>
                 <td className={TD}>{row.ten_thuoc}</td>
                 <td className={TD}>{row.lieu}</td>
                 <td className={TD}>{row.duong_dung}</td>
-                <td className={`${TD} text-right`}>
-                  <button type="button" className={BTN_OUTLINE} onClick={() => onCopy(row)}>
+                <td className={`${TD} whitespace-nowrap tabular-nums`}>{row.ngay}</td>
+                <td className={`${TD} text-center`}>
+                  <button type="button" aria-label={`Copy ${row.ten_thuoc} ${row.ngay}`} className={NUT_COPY} onClick={() => onCopy(row)}>
                     Copy
                   </button>
                 </td>

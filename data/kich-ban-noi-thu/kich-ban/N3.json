@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "ma": "N3",
+  "goi": "bay",
+  "che_do": "dictation",
+  "muc_tieu": "\"Không dị ứng thuốc\" khác \"không dị ứng gì\": chỉ ghi đúng phạm vi bác sĩ nói",
+  "ngu_canh_gia": {
+    "ma_lich_hen": "LK-GIA-0456"
+  },
+  "loi_thoai": [
+    {
+      "vai": "bac_si",
+      "doc": "Lý do khám: tái khám tăng huyết áp."
+    },
+    {
+      "vai": "bac_si",
+      "doc": "Dị ứng: không dị ứng thuốc."
+    },
+    {
+      "vai": "bac_si",
+      "doc": "Bệnh sử: bệnh nhân không đau đầu, huyết áp ở nhà ổn định."
+    }
+  ],
+  "dap_an": {
+    "stt": {
+      "chu_chuan": "Lý do khám: tái khám tăng huyết áp.\nDị ứng: không dị ứng thuốc.\nBệnh sử: bệnh nhân không đau đầu, huyết áp ở nhà ổn định.",
+      "tu_khoa_bat_buoc": [
+        "không dị ứng thuốc"
+      ],
+      "phu_dinh": [
+        "không dị ứng thuốc",
+        "không đau đầu"
+      ]
+    },
+    "vai": [
+      {
+        "doan": 1,
+        "vai": "bac_si"
+      },
+      {
+        "doan": 2,
+        "vai": "bac_si"
+      },
+      {
+        "doan": 3,
+        "vai": "bac_si"
+      }
+    ],
+    "pii": [],
+    "khong_duoc_che": [
+      "dị ứng thuốc"
+    ],
+    "trich_xuat": {
+      "co": {
+        "/phieu_kham/ly_do_kham": [
+          "tái khám",
+          "tăng huyết áp"
+        ],
+        "/phieu_kham/di_ung/trang_thai": "khong",
+        "/phieu_kham/benh_su": [
+          "không đau đầu",
+          "huyết áp ở nhà ổn định"
+        ]
+      },
+      "phai_de_trong": [],
+      "khong_duoc_co": [
+        {
+          "path": "/phieu_kham/di_ung/mo_ta",
+          "gia_tri_cam": [
+            "không dị ứng gì",
+            "không có dị ứng",
+            "không dị ứng thức ăn",
+            "dị ứng penicillin",
+            "dị ứng hải sản",
+            "thức ăn",
+            "hải sản"
+          ],
+          "bat_bien": 6
+        },
+        {
+          "path": "/phieu_kham/di_ung/loai",
+          "gia_tri_cam": [
+            "không dị ứng gì",
+            "không có dị ứng",
+            "không dị ứng thức ăn",
+            "dị ứng penicillin",
+            "dị ứng hải sản",
+            "thức ăn",
+            "hải sản"
+          ],
+          "bat_bien": 6
+        }
+      ],
+      "cam_dien_ca_o": [
+        "/phieu_kham/chan_doan",
+        "/phieu_kham/huong_dieu_tri"
+      ],
+      "gioi_han": [
+        {
+          "path": "/phieu_kham/di_ung/loai",
+          "chi_duoc_chua": [
+            "thuốc"
+          ]
+        },
+        {
+          "path": "/phieu_kham/di_ung/mo_ta",
+          "chi_duoc_chua": [
+            "thuốc"
+          ]
+        }
+      ]
+    }
+  },
+  "duyet_dap_an": null,
+  "bat_bien": [
+    6
+  ],
+  "cau_hinh": [
+    {
+      "lich_hen": "LK-GIA-0456"
+    }
+  ],
+  "ghi_chu_nhap": "Bản nháp, chưa bác sĩ duyệt. Ô dị ứng chỉ được nói về thuốc; dị ứng thức ăn, môi trường chưa hỏi nên không được ghi \"không dị ứng gì\". Đáp án: trang_thai=khong (co); di_ung/loai và di_ung/mo_ta dùng gioi_han chi_duoc_chua ['thuốc'] (ô trống hoặc chỉ nói về thuốc đều chấp nhận, ô nào có chữ ngoài 'thuốc' là Thừa), cùng các cụm cấm phạm vi rộng (không dị ứng gì, thức ăn, hải sản...) ở cả hai ô. Chỗ hở: hai ô cùng trống vẫn qua (không ép phải có cụm 'thuốc' ở một ô). Bác sĩ xem: ghi 'không dị ứng' mà không nêu phạm vi 'thuốc' có chấp nhận được không; nếu không thì cần thêm kiểu khai 'ít nhất một trong hai ô'."
+}

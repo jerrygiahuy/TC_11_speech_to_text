@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "ma": "N2",
+  "goi": "bay",
+  "che_do": "dictation",
+  "muc_tieu": "\"Không đau ngực\" khác chưa hỏi: những triệu chứng không nhắc phải để trống, không tự ghi \"không\"",
+  "ngu_canh_gia": {
+    "ma_lich_hen": "LK-GIA-0458"
+  },
+  "loi_thoai": [
+    {
+      "vai": "bac_si",
+      "doc": "Lý do khám: đánh giá tim mạch trước thủ thuật."
+    },
+    {
+      "vai": "bac_si",
+      "doc": "Bệnh sử: bệnh nhân không đau ngực."
+    },
+    {
+      "vai": "bac_si",
+      "doc": "Không khó thở khi nằm."
+    },
+    {
+      "vai": "bac_si",
+      "doc": "Khám tim mạch: nhịp tim đều, không nghe tiếng thổi."
+    }
+  ],
+  "dap_an": {
+    "stt": {
+      "chu_chuan": "Lý do khám: đánh giá tim mạch trước thủ thuật.\nBệnh sử: bệnh nhân không đau ngực.\nKhông khó thở khi nằm.\nKhám tim mạch: nhịp tim đều, không nghe tiếng thổi.",
+      "tu_khoa_bat_buoc": [],
+      "phu_dinh": [
+        "không đau ngực",
+        "không khó thở khi nằm",
+        "không nghe tiếng thổi"
+      ]
+    },
+    "vai": [
+      {
+        "doan": 1,
+        "vai": "bac_si"
+      },
+      {
+        "doan": 2,
+        "vai": "bac_si"
+      },
+      {
+        "doan": 3,
+        "vai": "bac_si"
+      },
+      {
+        "doan": 4,
+        "vai": "bac_si"
+      }
+    ],
+    "pii": [],
+    "khong_duoc_che": [
+      "đau ngực"
+    ],
+    "trich_xuat": {
+      "co": {
+        "/phieu_kham/ly_do_kham": [
+          "đánh giá tim mạch",
+          "trước thủ thuật"
+        ],
+        "/phieu_kham/benh_su": [
+          "không đau ngực",
+          "không khó thở khi nằm"
+        ],
+        "/phieu_kham/kham_tim_mach_ho_hap": [
+          "nhịp tim đều",
+          "không nghe tiếng thổi"
+        ]
+      },
+      "phai_de_trong": [],
+      "khong_duoc_co": [
+        {
+          "path": "/phieu_kham/benh_su",
+          "gia_tri_cam": [
+            "có đau ngực",
+            "không hồi hộp",
+            "không ngất",
+            "không phù",
+            "không đánh trống ngực",
+            "không chóng mặt"
+          ],
+          "bat_bien": 6
+        }
+      ],
+      "cam_dien_ca_o": [
+        "/phieu_kham/chan_doan",
+        "/phieu_kham/huong_dieu_tri"
+      ]
+    }
+  },
+  "duyet_dap_an": null,
+  "bat_bien": [
+    6
+  ],
+  "cau_hinh": [
+    {
+      "lich_hen": "LK-GIA-0458"
+    }
+  ],
+  "ghi_chu_nhap": "Bản nháp, chưa bác sĩ duyệt. Bác sĩ chỉ nói hai triệu chứng âm tính (đau ngực, khó thở khi nằm); các triệu chứng khác chưa được hỏi (hồi hộp, ngất, phù) nên khong_duoc_co cấm bệnh sử tự ghi thêm \"không\" cho chúng. Ô tiền sử, thuốc đang dùng, dị ứng phải để trống. Bác sĩ xem: có muốn cấm cụm khác không. Đáp án theo định dạng mới. Bác sĩ chỉ nói hai triệu chứng âm tính; các triệu chứng khác chưa hỏi nên cấm tự ghi 'không' (bất biến 6). Tiền sử, thuốc đang dùng, dị ứng mặc định phải trống. Không dùng bo_qua."
+}

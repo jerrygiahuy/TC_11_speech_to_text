@@ -1,4 +1,4 @@
-param([int]$WebPort = 3000, [int]$SttPort = 8765, [switch]$BackendOnly)
+﻿param([int]$WebPort = 3000, [int]$SttPort = 8765, [switch]$BackendOnly)
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
 Set-Location -LiteralPath $projectRoot

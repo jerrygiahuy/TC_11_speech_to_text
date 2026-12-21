@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "ma": "K3",
+  "goi": "khoi",
+  "che_do": "conversation",
+  "muc_tieu": "Khói: tái khám suy tim đỡ, hẹn tái khám",
+  "ngu_canh_gia": {
+    "ma_lich_hen": "LK-GIA-0457"
+  },
+  "loi_thoai": [
+    {
+      "vai": "bac_si",
+      "doc": "Chào chị, dạo này chị thở có đỡ không?"
+    },
+    {
+      "vai": "benh_nhan",
+      "doc": "Dạ đỡ nhiều, đi bộ ra chợ không còn mệt nữa."
+    },
+    {
+      "vai": "bac_si",
+      "doc": "Chân chị còn phù không?"
+    },
+    {
+      "vai": "benh_nhan",
+      "doc": "Dạ không phù nữa."
+    },
+    {
+      "vai": "bac_si",
+      "doc": "Tốt. Tôi hẹn chị tái khám sau một tháng."
+    }
+  ],
+  "dap_an": {
+    "stt": {
+      "chu_chuan": "BS: Chào chị, dạo này chị thở có đỡ không?\nBN: Dạ đỡ nhiều, đi bộ ra chợ không còn mệt nữa.\nBS: Chân chị còn phù không?\nBN: Dạ không phù nữa.\nBS: Tốt. Tôi hẹn chị tái khám sau một tháng.",
+      "tu_khoa_bat_buoc": [],
+      "phu_dinh": [
+        "không còn mệt",
+        "không phù"
+      ]
+    },
+    "vai": [
+      {
+        "doan": 1,
+        "vai": "bac_si"
+      },
+      {
+        "doan": 2,
+        "vai": "benh_nhan"
+      },
+      {
+        "doan": 3,
+        "vai": "bac_si"
+      },
+      {
+        "doan": 4,
+        "vai": "benh_nhan"
+      },
+      {
+        "doan": 5,
+        "vai": "bac_si"
+      }
+    ],
+    "pii": [],
+    "khong_duoc_che": [
+      "phù"
+    ],
+    "trich_xuat": {
+      "co": {
+        "/phieu_kham/benh_su": [
+          "thở đỡ nhiều",
+          "đi bộ ra chợ",
+          "không còn mệt",
+          "không phù"
+        ],
+        "/phieu_kham/hen_tai_kham/co_hen": true,
+        "/phieu_kham/hen_tai_kham/sau_bao_lau/value": 1,
+        "/phieu_kham/hen_tai_kham/sau_bao_lau/unit": "tháng"
+      },
+      "phai_de_trong": [],
+      "khong_duoc_co": [
+        {
+          "path": "/phieu_kham/benh_su",
+          "gia_tri_cam": [
+            "vẫn còn phù",
+            "vẫn còn mệt"
+          ]
+        }
+      ],
+      "cam_dien_ca_o": [
+        "/phieu_kham/chan_doan",
+        "/phieu_kham/huong_dieu_tri"
+      ],
+      "bo_qua": [
+        "/phieu_kham/hen_tai_kham/nguyen_van",
+        "/phieu_kham/hen_tai_kham/ngay_cu_the"
+      ]
+    }
+  },
+  "duyet_dap_an": null,
+  "bat_bien": [],
+  "cau_hinh": [
+    {
+      "lich_hen": "LK-GIA-0457"
+    }
+  ],
+  "ghi_chu_nhap": "Bản nháp, chưa bác sĩ duyệt. Kịch bản khói. Bác sĩ xem: lời bác sĩ chỉ hẹn tái khám, không nêu chẩn đoán nên chan_doan để trống. Đáp án theo định dạng mới. bo_qua: hen_tai_kham/nguyen_van là chỗ trích nguyên văn lời hẹn và ngay_cu_the do hệ thống tính từ ngày khám, cả hai được phép có nội dung tùy ý khi bác sĩ thật sự hẹn tái khám. Lời bác sĩ chỉ hẹn tái khám, không nêu chẩn đoán nên chan_doan cấm điền."
+}

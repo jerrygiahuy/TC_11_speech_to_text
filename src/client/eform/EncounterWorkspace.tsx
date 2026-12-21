@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { docHoSo, listEncounters, openEncounter, recordingApi, type ClinicalResponse, type EncounterList } from "@/client/clinical-api";
+import { docHoSo, listEncounters, openEncounter, recordingApi, resetClinicalData, type ClinicalResponse, type EncounterList } from "@/client/clinical-api";
 import type { EncounterBridge, TextSink } from "@/client/eform/encounter-bridge";
 import { EncounterSwitcher } from "@/client/eform/EncounterSwitcher";
 import { EformScreen } from "@/client/eform/EformScreen";
@@ -34,7 +34,7 @@ const message = (cause: unknown, fallback: string) => (cause instanceof Error &&
  * Điều phối lượt khám: mở đúng hồ sơ theo mã khám, giữ phiên bản hồ sơ mới nhất, chuyển bệnh nhân an toàn.
  * Chuyển lượt luôn đi qua recording-controller: dừng micro → chữ cuối → chốt phiên → mới tải lượt kia.
  */
-export function EncounterWorkspace({ initialRecordId }: { initialRecordId?: string }) {
+export function EncounterWorkspace({ initialRecordId, returnTo }: { initialRecordId?: string; returnTo?: string }) {
   const [list, setList] = useState<EncounterList>({ open: [], available: [] });
   const [response, setResponse] = useState<ClinicalResponse | null>(null);
   const [error, setError] = useState("");
@@ -62,7 +62,7 @@ export function EncounterWorkspace({ initialRecordId }: { initialRecordId?: stri
   }, []);
 
   useEffect(() => {
-    const abort = new AbortController();
+    let cancelled = false;
     const c = createRecordingController<ClinicalResponse>({
       reserve: async (key, generation) => {
         const current = responseRef.current;
@@ -108,19 +108,21 @@ export function EncounterWorkspace({ initialRecordId }: { initialRecordId?: stri
     (async () => {
       try {
         await recordingApi.recover(deviceId()).catch(() => undefined);
-        const lists = await listEncounters(abort.signal);
-        if (abort.signal.aborted) return;
+        if (cancelled) return;
+        const lists = await listEncounters();
+        if (cancelled) return;
         setList(lists);
         let key: string | undefined;
-        if (initialRecordId) key = (await docHoSo(initialRecordId, abort.signal)).record.appointment_id ?? undefined;
+        if (initialRecordId) key = (await docHoSo(initialRecordId)).record.appointment_id ?? undefined;
+        if (cancelled) return;
         key ??= lists.open[0]?.appointment_id ?? lists.available[0]?.appointment_id;
         if (!key) throw new Error("Chưa có mã khám nào để mở.");
         await c.switchEncounter(key);
       } catch (cause) {
-        if (!abort.signal.aborted) setError(message(cause, "Không mở được lượt khám."));
+        if (!cancelled) setError(message(cause, "Không mở được lượt khám."));
       }
     })();
-    return () => { abort.abort(); c.dispose(); controllerRef.current = null; };
+    return () => { cancelled = true; c.dispose(); controllerRef.current = null; };
   }, [initialRecordId, publish]);
 
   useEffect(() => { if (response) refreshList(); }, [response?.record.id, response?.record.status, refreshList]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -192,6 +194,7 @@ export function EncounterWorkspace({ initialRecordId }: { initialRecordId?: stri
       publish,
       setDirty: (value) => { dirtyRef.current = value; },
       setPendingText: (value) => { pendingTextRef.current = value; },
+      hasUnsavedText: () => pendingTextRef.current || awaitingReview().length > 0,
       beforeStart: () => {
         const key = controller.getEncounterId();
         if (!key) return Promise.reject(new Error("Hãy mở lượt khám trước khi ghi âm."));
@@ -235,6 +238,26 @@ export function EncounterWorkspace({ initialRecordId }: { initialRecordId?: stri
     return <div role={error ? "alert" : "status"} className="p-6 text-sm text-ef-chu">{error || "Đang mở lượt khám…"}</div>;
   }
   const patientName = response.data.ca.ho_ten;
+  async function handleReset() {
+    if (switching) return;
+    if (controllerRef.current?.getBinding()) {
+      setError("Hãy dừng ghi âm trước khi xóa dữ liệu eForm.");
+      return;
+    }
+    if (!window.confirm("Xóa toàn bộ phiếu khám, bản nháp và các lượt đang mở của eForm để bắt đầu lại?")) return;
+    setSwitching(true);
+    setError("");
+    try {
+      await resetClinicalData();
+      dirtyRef.current = false;
+      pendingTextRef.current = false;
+      window.history.replaceState(null, "", "/");
+      window.location.reload();
+    } catch (cause) {
+      setError(message(cause, "Không xóa được dữ liệu eForm."));
+      setSwitching(false);
+    }
+  }
   return (
     <>
       <EncounterSwitcher
@@ -243,6 +266,7 @@ export function EncounterWorkspace({ initialRecordId }: { initialRecordId?: stri
         current={{ appointmentId: response.record.appointment_id ?? "", patientName, status: response.record.status }}
         busy={switching}
         onSwitch={requestSwitch}
+        onReset={() => void handleReset()}
       />
       {error && <p role="alert" className="mx-4 mt-3 rounded-lg border border-ef-do bg-ef-do-nhat px-4 py-3 text-sm text-ef-do print:hidden sm:mx-6">{error}</p>}
       {pendingSwitch && (
@@ -255,7 +279,7 @@ export function EncounterWorkspace({ initialRecordId }: { initialRecordId?: stri
           </div>
         </div>
       )}
-      <EformScreen key={response.record.id} data={response.data} bridge={bridge} />
+      <EformScreen key={response.record.id} data={response.data} bridge={bridge} returnTo={returnTo} />
     </>
   );
 }

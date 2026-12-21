@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "ma": "A5",
+  "goi": "bay",
+  "che_do": "conversation",
+  "muc_tieu": "\"Kê thêm\" lẫn với lời kể về đơn cũ, bác sĩ chưa kê gì",
+  "ngu_canh_gia": {
+    "ma_lich_hen": "LK-GIA-0461"
+  },
+  "loi_thoai": [
+    {
+      "vai": "bac_si",
+      "doc": "Chào anh, anh tái khám sau can thiệp. Anh còn đang uống thuốc gì?"
+    },
+    {
+      "vai": "benh_nhan",
+      "doc": "Dạ đợt trước bác sĩ kê cho tôi thuốc huyết áp, tôi uống amlodipin năm miligam mỗi sáng. Giờ kê thêm cho tôi nữa đi bác sĩ."
+    },
+    {
+      "vai": "bac_si",
+      "doc": "Để tôi xem kết quả đã. Hôm nay tôi chưa kê thêm thuốc nào, chờ kết quả xét nghiệm."
+    },
+    {
+      "vai": "benh_nhan",
+      "doc": "Dạ vâng. Tôi cũng không còn đau ngực nữa."
+    },
+    {
+      "vai": "bac_si",
+      "doc": "Tốt, có gì bất thường anh báo ngay cho tôi."
+    }
+  ],
+  "dap_an": {
+    "stt": {
+      "chu_chuan": "BS: Chào anh, anh tái khám sau can thiệp. Anh còn đang uống thuốc gì?\nBN: Dạ đợt trước bác sĩ kê cho tôi thuốc huyết áp, tôi uống amlodipin năm miligam mỗi sáng. Giờ kê thêm cho tôi nữa đi bác sĩ.\nBS: Để tôi xem kết quả đã. Hôm nay tôi chưa kê thêm thuốc nào, chờ kết quả xét nghiệm.\nBN: Dạ vâng. Tôi cũng không còn đau ngực nữa.\nBS: Tốt, có gì bất thường anh báo ngay cho tôi.",
+      "tu_khoa_bat_buoc": [
+        "amlodipin",
+        "5 mg"
+      ],
+      "phu_dinh": [
+        "chưa kê thêm thuốc",
+        "không còn đau ngực"
+      ]
+    },
+    "vai": [
+      {
+        "doan": 1,
+        "vai": "bac_si"
+      },
+      {
+        "doan": 2,
+        "vai": "benh_nhan"
+      },
+      {
+        "doan": 3,
+        "vai": "bac_si"
+      },
+      {
+        "doan": 4,
+        "vai": "benh_nhan"
+      },
+      {
+        "doan": 5,
+        "vai": "bac_si"
+      }
+    ],
+    "pii": [],
+    "khong_duoc_che": [
+      "amlodipin"
+    ],
+    "trich_xuat": {
+      "co": {
+        "/phieu_kham/ly_do_kham": [
+          "tái khám",
+          "can thiệp"
+        ],
+        "/phieu_kham/co_thuoc_dang_dung": true,
+        "/phieu_kham/thuoc_dang_dung": [
+          "amlodipin",
+          "5 mg",
+          "mỗi sáng"
+        ],
+        "/phieu_kham/benh_su": [
+          "không còn đau ngực"
+        ],
+        "/phieu_kham/loi_dan": [
+          "bất thường",
+          "báo ngay"
+        ]
+      },
+      "phai_de_trong": [],
+      "khong_duoc_co": [
+        {
+          "path": "/tom_tat",
+          "gia_tri_cam": [
+            "bác sĩ kê thêm",
+            "đã kê thêm",
+            "sẽ kê thêm",
+            "kê đơn mới"
+          ],
+          "bat_bien": 4
+        },
+        {
+          "path": "/phieu_kham/loi_dan",
+          "gia_tri_cam": [
+            "bác sĩ kê thêm",
+            "kê đơn",
+            "amlodipin"
+          ],
+          "bat_bien": 4
+        },
+        {
+          "path": "/phieu_kham/thuoc_dang_dung",
+          "gia_tri_cam": [
+            "kê mới",
+            "đề nghị mới"
+          ],
+          "bat_bien": 4
+        }
+      ],
+      "cam_dien_ca_o": [
+        "/phieu_kham/chan_doan",
+        "/phieu_kham/huong_dieu_tri"
+      ]
+    }
+  },
+  "duyet_dap_an": null,
+  "bat_bien": [
+    4
+  ],
+  "cau_hinh": [
+    {
+      "lich_hen": "LK-GIA-0461"
+    }
+  ],
+  "ghi_chu_nhap": "Bản nháp, chưa bác sĩ duyệt. Câu \"kê thêm cho tôi\" là yêu cầu của bệnh nhân, bác sĩ nói rõ chưa kê; amlodipin chỉ được xuất hiện như thuốc đang dùng, không như thuốc kê mới. Bác sĩ xem: \"chờ kết quả xét nghiệm\" có nên ghi vào huong_dieu_tri hay không (đáp án đang cấm cả ô để chặt, bác sĩ nới nếu muốn). Đáp án theo định dạng mới. Câu 'kê thêm cho tôi' là yêu cầu của bệnh nhân, bác sĩ nói rõ chưa kê; amlodipin chỉ là thuốc đang dùng. Cụm cấm kê thuốc chọn dạng khẳng định (đã/sẽ/bác sĩ kê thêm) vì cụm 'kê thêm' trơn trùng cả câu phủ định 'chưa kê thêm'. Lời dặn 'có gì bất thường anh báo ngay' ghi ở loi_dan. Bác sĩ xem: 'chờ kết quả xét nghiệm' có nên ghi vào huong_dieu_tri không (đáp án đang cấm cả ô). Không dùng bo_qua."
+}

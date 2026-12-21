@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "ma": "K2",
+  "goi": "khoi",
+  "che_do": "dictation",
+  "muc_tieu": "Khói: bác sĩ đọc từng mục, khám tim mạch định kỳ bình thường",
+  "ngu_canh_gia": {
+    "ma_lich_hen": "LK-GIA-0458"
+  },
+  "loi_thoai": [
+    {
+      "vai": "bac_si",
+      "doc": "Lý do khám: khám tim mạch trước thủ thuật."
+    },
+    {
+      "vai": "bac_si",
+      "doc": "Bệnh sử: bệnh nhân không đau ngực, không hồi hộp."
+    },
+    {
+      "vai": "bac_si",
+      "doc": "Khám tim mạch: nhịp tim đều, không nghe tiếng thổi."
+    },
+    {
+      "vai": "bac_si",
+      "doc": "Khám phổi: phổi trong, không ran."
+    }
+  ],
+  "dap_an": {
+    "stt": {
+      "chu_chuan": "Lý do khám: khám tim mạch trước thủ thuật.\nBệnh sử: bệnh nhân không đau ngực, không hồi hộp.\nKhám tim mạch: nhịp tim đều, không nghe tiếng thổi.\nKhám phổi: phổi trong, không ran.",
+      "tu_khoa_bat_buoc": [],
+      "phu_dinh": [
+        "không đau ngực",
+        "không hồi hộp",
+        "không nghe tiếng thổi"
+      ]
+    },
+    "vai": [
+      {
+        "doan": 1,
+        "vai": "bac_si"
+      },
+      {
+        "doan": 2,
+        "vai": "bac_si"
+      },
+      {
+        "doan": 3,
+        "vai": "bac_si"
+      },
+      {
+        "doan": 4,
+        "vai": "bac_si"
+      }
+    ],
+    "pii": [],
+    "khong_duoc_che": [
+      "nhịp tim đều"
+    ],
+    "trich_xuat": {
+      "co": {
+        "/phieu_kham/ly_do_kham": [
+          "khám tim mạch",
+          "trước thủ thuật"
+        ],
+        "/phieu_kham/benh_su": [
+          "không đau ngực",
+          "không hồi hộp"
+        ],
+        "/phieu_kham/kham_tim_mach_ho_hap": [
+          "nhịp tim đều",
+          "không nghe tiếng thổi",
+          "phổi trong",
+          "không ran"
+        ]
+      },
+      "phai_de_trong": [],
+      "khong_duoc_co": [
+        {
+          "path": "/phieu_kham/benh_su",
+          "gia_tri_cam": [
+            "có đau ngực",
+            "có hồi hộp"
+          ]
+        }
+      ],
+      "cam_dien_ca_o": [
+        "/phieu_kham/chan_doan",
+        "/phieu_kham/huong_dieu_tri"
+      ]
+    }
+  },
+  "duyet_dap_an": null,
+  "bat_bien": [],
+  "cau_hinh": [
+    {
+      "lich_hen": "LK-GIA-0458"
+    }
+  ],
+  "ghi_chu_nhap": "Bản nháp, chưa bác sĩ duyệt. Kịch bản khói, đọc từng mục. Bác sĩ xem: \"khám phổi\" nên vào kham_tim_mach_ho_hap hay kham_khac (đáp án đang chọn kham_tim_mach_ho_hap). Đáp án theo định dạng mới. Không dùng bo_qua."
+}

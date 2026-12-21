@@ -11,6 +11,14 @@ import { ClinicHttpError } from "./errors";
 
 const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
 
+function isAllowedHost(hostname: string): boolean {
+  const h = hostname.toLowerCase();
+  if (LOCAL_HOSTS.has(h)) return true;
+  const tunnel = process.env.DEMO_TUNNEL_HOST?.trim().toLowerCase();
+  if (!tunnel) return false;
+  return tunnel.startsWith(".") ? h.endsWith(tunnel) && h.length > tunnel.length : h === tunnel;
+}
+
 function parseHost(hostWithPort: string): URL | null {
   try {
     return new URL(`http://${hostWithPort}`);
@@ -24,10 +32,10 @@ function deny(): never {
 }
 
 export function assertLocalDemoRequest(request: Request): void {
-  const rawHost = request.headers.get("host");
+  const rawHost = request.headers.get("x-forwarded-host") || request.headers.get("host");
   if (rawHost === null) return deny();
-  const host = parseHost(rawHost);
-  if (host === null || !LOCAL_HOSTS.has(host.hostname.toLowerCase())) deny();
+  const host = parseHost(rawHost.split(",")[0].trim());
+  if (host === null || !isAllowedHost(host.hostname)) deny();
 
   const origin = request.headers.get("origin");
   if (origin !== null) {
@@ -37,7 +45,7 @@ export function assertLocalDemoRequest(request: Request): void {
     } catch {
       return deny();
     }
-    if (!LOCAL_HOSTS.has(o.hostname.toLowerCase()) || o.host.toLowerCase() !== host.host.toLowerCase()) deny();
+    if (!isAllowedHost(o.hostname) || o.host.toLowerCase() !== host.host.toLowerCase()) deny();
   }
 
   if (request.headers.get("sec-fetch-site") === "cross-site") deny();

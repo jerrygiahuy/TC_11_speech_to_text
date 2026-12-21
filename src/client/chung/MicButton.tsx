@@ -2,8 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { DenoisedMic } from "./DenoisedMic";
+import { cheDoMicTuPhanHoi, type CheDoMic } from "./che-do-mic";
 import { GIAO_DIEN_MIC, NoiDungMic } from "./mic-ui";
-import { ASR_MAX_SECONDS, ASR_SAMPLE_RATE, type ApiLoi, type AsrKetQua, type AsrPhienMoi, type AsrTrangThai } from "@/shared/api";
+import { ASR_MAX_SECONDS, ASR_SAMPLE_RATE, type ApiLoi, type AsrKetQua, type AsrPhienMoi } from "@/shared/api";
 import type { RecordingBinding, RecordingHandle } from "@/shared/clinical/recording";
 
 const ERROR_MESSAGES: Record<string, string> = {
@@ -52,23 +53,18 @@ export function MicButton(props: MicButtonProps) {
 
   useEffect(() => {
     let active = true;
+    const ap = (che: CheDoMic) => {
+      if (!active) return;
+      setMode(che.mode);
+      setNote(che.mode === "blocked" ? che.note : null);
+    };
     fetch("/api/asr")
-      .then((res) => res.json())
-      .then((data: AsrTrangThai) => {
-        if (!active) return;
-        if (data.provider === "zipformer" && data.sanSang) return setMode("zipformer");
-        setMode("blocked");
-        setNote(data.provider === "zipformer"
-          ? `Máy chủ chưa thấy model giọng nói ở ${data.thuMucModel}`
-            + (data.thieu?.length ? ` (thiếu ${data.thieu.join(", ")})` : "")
-            + ". Chạy npm run tai-model-giong-noi ở thư mục dự án đang chạy server, hoặc gõ tay."
-          : "Chính sách dữ liệu y tế chỉ cho phép nhận dạng trên máy. Đặt ASR_PROVIDER=zipformer hoặc gõ tay.");
+      .then(async (res) => {
+        // Micro eForm luôn đi DenoisedMic qua backend Python, nên không xét sanSang/thieu của đường Node
+        const duLieu: unknown = await res.json().catch(() => null);
+        ap(cheDoMicTuPhanHoi(res.ok, duLieu));
       })
-      .catch(() => {
-        if (!active) return;
-        setMode("blocked");
-        setNote("Không kiểm tra được nhận dạng trên máy. Hãy thử lại hoặc gõ tay.");
-      });
+      .catch(() => ap(cheDoMicTuPhanHoi(false, null)));
     return () => {
       active = false;
     };

@@ -64,3 +64,54 @@ test("denoise choice binds to session creation and is not changed by chunk retri
   await client.transcribe(encodePcm16Wav(new Float32Array(16000)));
   assert.deepEqual(calls, [{ url: "/api/stt/session", mode: "deepfilternet3" }, { url: "/api/stt", mode: null }]);
 });
+
+function hangingDelete(calls: { method?: string; signal?: AbortSignal | null }[], finishBody: unknown = { transcript: "xong", inference_ms: 1 }): typeof fetch {
+  return async (url, init) => {
+    if (url === "/api/stt/session") return Response.json({ session_id: "s" });
+    calls.push({ method: init?.method, signal: init?.signal });
+    if (init?.method === "DELETE") {
+      return new Promise<Response>((_, reject) => {
+        init.signal?.addEventListener("abort", () => reject(init.signal?.reason), { once: true });
+      });
+    }
+    return Response.json(finishBody);
+  };
+}
+
+test("close() không treo khi DELETE không trả lời và không ném lỗi", async () => {
+  const calls: { method?: string; signal?: AbortSignal | null }[] = [];
+  const client = await SpeakerSessionClient.create(new AbortController().signal, hangingDelete(calls), "off", false, false, 50);
+  const started = Date.now();
+  await client.close();
+  assert.ok(Date.now() - started < 1000);
+  assert.equal(calls.filter((c) => c.method === "DELETE").length, 1);
+});
+
+test("hai lần close() cùng lúc chỉ gửi một DELETE", async () => {
+  const calls: { method?: string; signal?: AbortSignal | null }[] = [];
+  const client = await SpeakerSessionClient.create(new AbortController().signal, hangingDelete(calls), "off", false, false, 50);
+  await Promise.all([client.close(), client.close()]);
+  assert.equal(calls.filter((c) => c.method === "DELETE").length, 1);
+});
+
+test("tín hiệu ghi âm đã hủy vẫn không chặn DELETE dọn phiên", async () => {
+  const calls: { method?: string; signal?: AbortSignal | null }[] = [];
+  const recording = new AbortController();
+  const client = await SpeakerSessionClient.create(recording.signal, hangingDelete(calls), "off", false, false, 50);
+  recording.abort();
+  await client.close();
+  const del = calls.find((c) => c.method === "DELETE");
+  assert.ok(del);
+  assert.notEqual(del.signal, recording.signal);
+  assert.equal(recording.signal.aborted, true);
+});
+
+test("finish() trả đúng kết quả dù DELETE treo, trong thời gian timeout", async () => {
+  const calls: { method?: string; signal?: AbortSignal | null }[] = [];
+  const client = await SpeakerSessionClient.create(new AbortController().signal, hangingDelete(calls), "off", false, false, 50);
+  const started = Date.now();
+  const result = await client.finish();
+  assert.equal(result.transcript, "xong");
+  assert.ok(Date.now() - started < 1000);
+  assert.deepEqual(calls.map((c) => c.method), ["POST", "DELETE"]);
+});

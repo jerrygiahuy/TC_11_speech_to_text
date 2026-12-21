@@ -13,10 +13,11 @@ interface Props {
   current: { appointmentId: string; patientName: string; status: string } | null;
   busy: boolean;
   onSwitch: (appointmentId: string) => void;
+  onReset?: () => void;
 }
 
 /** Thanh chuyển lượt khám theo mã khám. Chuyển lượt luôn đi qua bộ điều phối ghi âm: dừng micro, chốt phiên, rồi mới mở lượt kia. */
-export function EncounterSwitcher({ open, available, current, busy, onSwitch }: Props) {
+export function EncounterSwitcher({ open, available, current, busy, onSwitch, onReset }: Props) {
   const rows = [...open];
   if (current && !rows.some((row) => row.appointment_id === current.appointmentId)) {
     rows.unshift({ id: current.appointmentId, appointment_id: current.appointmentId, patient_id: "", patient_name: current.patientName, facility_id: "", status: current.status as EncounterSummary["status"], revision: 0, updated_at: "" });
@@ -58,6 +59,17 @@ export function EncounterSwitcher({ open, available, current, busy, onSwitch }: 
           </label>
         )}
         {busy && <span role="status" className="text-ef-phu">Đang chuyển lượt…</span>}
+        {onReset && (
+          <button
+            type="button"
+            className={`${BTN_OUTLINE} ml-auto py-1 text-ef-do`}
+            disabled={busy}
+            onClick={onReset}
+            title="Xóa toàn bộ phiếu khám và lịch sử thử nghiệm của eForm để bắt đầu lại"
+          >
+            Xóa dữ liệu eForm
+          </button>
+        )}
       </div>
     </nav>
   );

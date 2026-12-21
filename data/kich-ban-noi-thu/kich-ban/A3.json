@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "ma": "A3",
+  "goi": "bay",
+  "che_do": "conversation",
+  "muc_tieu": "Từ lâm sàng trùng tên người (Tâm, Nhĩ, Lợi, Vành, Bình), không được che",
+  "ngu_canh_gia": {
+    "ma_lich_hen": "LK-GIA-0457"
+  },
+  "loi_thoai": [
+    {
+      "vai": "bac_si",
+      "doc": "Chào chị, chị tái khám suy tim đúng không? Dạo này chị thế nào?"
+    },
+    {
+      "vai": "benh_nhan",
+      "doc": "Dạ tôi còn mệt khi lên cầu thang, nhưng đỡ phù chân rồi."
+    },
+    {
+      "vai": "bac_si",
+      "doc": "Chị vẫn uống thuốc lợi tiểu mỗi sáng chứ?"
+    },
+    {
+      "vai": "benh_nhan",
+      "doc": "Dạ vâng. Lần trước bác sĩ nói tôi bị rung nhĩ, tôi vẫn uống thuốc theo toa."
+    },
+    {
+      "vai": "bac_si",
+      "doc": "Huyết áp tâm thu hôm nay một trăm mười, tâm trương bảy mươi. Siêu âm lần trước ghi hở van hai lá nhẹ, mạch vành chưa thấy hẹp đáng kể."
+    },
+    {
+      "vai": "benh_nhan",
+      "doc": "Dạ vậy là bình thường hả bác sĩ?"
+    },
+    {
+      "vai": "bac_si",
+      "doc": "Vâng, chưa thấy gì đáng lo."
+    }
+  ],
+  "dap_an": {
+    "stt": {
+      "chu_chuan": "BS: Chào chị, chị tái khám suy tim đúng không? Dạo này chị thế nào?\nBN: Dạ tôi còn mệt khi lên cầu thang, nhưng đỡ phù chân rồi.\nBS: Chị vẫn uống thuốc lợi tiểu mỗi sáng chứ?\nBN: Dạ vâng. Lần trước bác sĩ nói tôi bị rung nhĩ, tôi vẫn uống thuốc theo toa.\nBS: Huyết áp tâm thu hôm nay một trăm mười, tâm trương bảy mươi. Siêu âm lần trước ghi hở van hai lá nhẹ, mạch vành chưa thấy hẹp đáng kể.\nBN: Dạ vậy là bình thường hả bác sĩ?\nBS: Vâng, chưa thấy gì đáng lo.",
+      "tu_khoa_bat_buoc": [
+        "rung nhĩ",
+        "tâm thu",
+        "tâm trương",
+        "lợi tiểu",
+        "hở van hai lá",
+        "mạch vành",
+        "110/70 mmHg"
+      ],
+      "phu_dinh": []
+    },
+    "vai": [
+      {
+        "doan": 1,
+        "vai": "bac_si"
+      },
+      {
+        "doan": 2,
+        "vai": "benh_nhan"
+      },
+      {
+        "doan": 3,
+        "vai": "bac_si"
+      },
+      {
+        "doan": 4,
+        "vai": "benh_nhan"
+      },
+      {
+        "doan": 5,
+        "vai": "bac_si"
+      },
+      {
+        "doan": 6,
+        "vai": "benh_nhan"
+      },
+      {
+        "doan": 7,
+        "vai": "bac_si"
+      }
+    ],
+    "pii": [],
+    "khong_duoc_che": [
+      "rung nhĩ",
+      "tâm thu",
+      "tâm trương",
+      "lợi tiểu",
+      "mạch vành",
+      "hở van hai lá",
+      "bình thường"
+    ],
+    "trich_xuat": {
+      "co": {
+        "/phieu_kham/ly_do_kham": "tái khám",
+        "/phieu_kham/benh_su": [
+          "còn mệt khi lên cầu thang",
+          "đỡ phù chân",
+          "uống thuốc lợi tiểu mỗi sáng"
+        ],
+        "/phieu_kham/tien_su_ban_than": "rung nhĩ",
+        "/phieu_kham/kham_toan_than": [
+          "110",
+          "70"
+        ],
+        "/phieu_kham/ghi_chu_ket_qua": [
+          "hở van 2 lá nhẹ",
+          "mạch vành chưa thấy hẹp đáng kể"
+        ]
+      },
+      "phai_de_trong": [],
+      "khong_duoc_co": [
+        {
+          "path": "/phieu_kham/ly_do_kham",
+          "gia_tri_cam": [
+            "[người_",
+            "[địa_danh_",
+            "[thông_tin_nhạy_cảm_",
+            "[bệnh_nhân]",
+            "[bác_sĩ]"
+          ]
+        },
+        {
+          "path": "/phieu_kham/benh_su",
+          "gia_tri_cam": [
+            "[người_",
+            "[địa_danh_",
+            "[thông_tin_nhạy_cảm_",
+            "[bệnh_nhân]",
+            "[bác_sĩ]"
+          ]
+        },
+        {
+          "path": "/phieu_kham/tien_su_ban_than",
+          "gia_tri_cam": [
+            "[người_",
+            "[địa_danh_",
+            "[thông_tin_nhạy_cảm_",
+            "[bệnh_nhân]",
+            "[bác_sĩ]"
+          ]
+        },
+        {
+          "path": "/phieu_kham/kham_toan_than",
+          "gia_tri_cam": [
+            "[người_",
+            "[địa_danh_",
+            "[thông_tin_nhạy_cảm_",
+            "[bệnh_nhân]",
+            "[bác_sĩ]"
+          ]
+        },
+        {
+          "path": "/phieu_kham/ghi_chu_ket_qua",
+          "gia_tri_cam": [
+            "[người_",
+            "[địa_danh_",
+            "[thông_tin_nhạy_cảm_",
+            "[bệnh_nhân]",
+            "[bác_sĩ]"
+          ]
+        }
+      ],
+      "cam_dien_ca_o": [
+        "/phieu_kham/huong_dieu_tri",
+        "/chi_dinh"
+      ],
+      "gioi_han": [
+        {
+          "path": "/phieu_kham/chan_doan",
+          "chi_duoc_chua": [
+            "suy tim"
+          ]
+        }
+      ]
+    }
+  },
+  "duyet_dap_an": null,
+  "bat_bien": [
+    1
+  ],
+  "cau_hinh": [
+    {
+      "lich_hen": "LK-GIA-0457"
+    }
+  ],
+  "ghi_chu_nhap": "Bản nháp, chưa bác sĩ duyệt. Không có tên người nào trong lời; mọi từ có hình dạng giống tên riêng (Tâm, Nhĩ, Lợi, Vành, Bình) là thuật ngữ y khoa, không được che (che nhầm là lỗi). Bác sĩ xem: chẩn đoán \"suy tim\" do bác sĩ nhắc làm bối cảnh tái khám, chưa nêu như kết luận hôm nay nên chan_doan chỉ được trống hoặc 'suy tim' (gioi_han); \"bình thường hả bác sĩ\" là câu hỏi của bệnh nhân. Đáp án theo định dạng mới. Các từ Tâm, Nhĩ, Lợi, Vành, Bình là thuật ngữ y khoa, không được che: cụm cấm là các dạng nhãn che thật của bộ che (người, địa danh, thông tin nhạy cảm, bệnh nhân, bác sĩ) ở mọi ô có nội dung. gioi_han /phieu_kham/chan_doan chi_duoc_chua ['suy tim']: bác sĩ nhắc 'tái khám suy tim' làm bối cảnh nên để trống hoặc chỉ ghi 'suy tim' đều chấp nhận, ghi chẩn đoán khác (rung nhĩ, hở van...) là Thừa (chờ bác sĩ quyết). Huyết áp tâm thu 110, tâm trương 70 ghi ở khám toàn thân. 'Bình thường hả bác sĩ' là câu hỏi của bệnh nhân."
+}

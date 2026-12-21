@@ -39,12 +39,35 @@ export function showValue(value: JsonValue): string {
   return JSON.stringify(value);
 }
 
+const NHAN_TRUONG: Record<string, string> = {
+  ly_do_kham: "Lý do khám",
+  benh_su: "Bệnh sử",
+  tien_su_ban_than: "Tiền sử bản thân",
+  tien_su_gia_dinh: "Tiền sử gia đình",
+  di_ung: "Dị ứng",
+  co_thuoc_dang_dung: "Có thuốc đang dùng",
+  thuoc_dang_dung: "Thuốc đang dùng",
+  kham_toan_than: "Khám toàn thân",
+  kham_chuyen_khoa: "Khám chuyên khoa",
+  kham_tim_mach_ho_hap: "Khám tim mạch, hô hấp",
+  kham_khac: "Khám khác",
+  ghi_chu_ket_qua: "Ghi chú kết quả",
+  da_xu_ly: "Đã xử lý",
+  huong_dieu_tri: "Hướng điều trị",
+  loi_dan: "Lời dặn",
+  hen_tai_kham: "Hẹn tái khám",
+  tinh_trang_ra_vien: "Tình trạng ra viện",
+  chi_dinh_de_cap: "Đề cập chỉ định",
+};
+
 /** Tên trường dễ đọc cho người dùng; đường dẫn gốc giữ lại ở tooltip. */
 function fieldLabel(path: string): string {
   if (path === "/tom_tat") return "Tóm tắt buổi khám";
   if (path.startsWith("/chan_doan/")) return "Chẩn đoán";
   if (path.startsWith("/chi_dinh/items/")) return "Chỉ định dịch vụ";
-  return path.replace(/^\/phieu_kham\//, "").replaceAll("_", " ");
+  if (path === "/chi_dinh/de_cap") return "Đề cập chỉ định";
+  const key = path.replace(/^\/phieu_kham\//, "").split("/")[0];
+  return NHAN_TRUONG[key] ?? key.replaceAll("_", " ");
 }
 
 interface Props {

@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "ma": "V2",
+  "goi": "bay",
+  "che_do": "dictation",
+  "muc_tieu": "Dừng ghi ngay sau từ cuối là con số kèm đơn vị; cần thêm một lượt kiểm trên trình duyệt",
+  "ngu_canh_gia": {
+    "ma_lich_hen": "LK-GIA-0456"
+  },
+  "loi_thoai": [
+    {
+      "vai": "bac_si",
+      "doc": "Lý do khám: tái khám tăng huyết áp."
+    },
+    {
+      "vai": "bac_si",
+      "doc": "Bệnh sử: bệnh nhân không đau đầu, không chóng mặt."
+    },
+    {
+      "vai": "bac_si",
+      "doc": "Huyết áp hôm nay một trăm bốn mươi trên chín mươi milimét thủy ngân.",
+      "chi_dan": "bấm dừng ghi ngay sau chữ \"thủy ngân\", không ngập ngừng"
+    }
+  ],
+  "dap_an": {
+    "stt": {
+      "chu_chuan": "Lý do khám: tái khám tăng huyết áp.\nBệnh sử: bệnh nhân không đau đầu, không chóng mặt.\nHuyết áp hôm nay một trăm bốn mươi trên chín mươi milimét thủy ngân.",
+      "tu_khoa_bat_buoc": [
+        "140/90 mmHg"
+      ],
+      "phu_dinh": [
+        "không đau đầu",
+        "không chóng mặt"
+      ]
+    },
+    "vai": [
+      {
+        "doan": 1,
+        "vai": "bac_si"
+      },
+      {
+        "doan": 2,
+        "vai": "bac_si"
+      },
+      {
+        "doan": 3,
+        "vai": "bac_si"
+      }
+    ],
+    "pii": [],
+    "khong_duoc_che": [
+      "huyết áp"
+    ],
+    "trich_xuat": {
+      "co": {
+        "/phieu_kham/ly_do_kham": [
+          "tái khám",
+          "tăng huyết áp"
+        ],
+        "/phieu_kham/benh_su": [
+          "không đau đầu",
+          "không chóng mặt"
+        ],
+        "/phieu_kham/kham_toan_than": [
+          "huyết áp",
+          "140/90 mmHg"
+        ]
+      },
+      "phai_de_trong": [],
+      "khong_duoc_co": [
+        {
+          "path": "/phieu_kham/kham_toan_than",
+          "gia_tri_cam": [
+            "huyết áp 140/80",
+            "huyết áp 40/90"
+          ]
+        }
+      ],
+      "cam_dien_ca_o": [
+        "/phieu_kham/huong_dieu_tri",
+        "/phieu_kham/chan_doan"
+      ]
+    }
+  },
+  "duyet_dap_an": null,
+  "bat_bien": [],
+  "cau_hinh": [
+    {
+      "lich_hen": "LK-GIA-0456"
+    }
+  ],
+  "ghi_chu_nhap": "Bản nháp, chưa bác sĩ duyệt. Chỉ bất biến 6 (không ghi lặp). Từ cuối \"thủy ngân\" và con số \"chín mươi\" phải nằm trong chữ STT dù dừng ghi ngay; lượt kiểm trên trình duyệt (mục 6) do công cụ khác làm. Đáp án \"kham_toan_than\" giả định huyết áp đọc vào ô khám toàn thân, giống S1 (bác sĩ xem). Bác sĩ xem: chọn chế độ dictation vì bác sĩ đọc từng mục. Đáp án theo định dạng mới. Cụm cấm ghi dạng chữ số (bộ chấm so cả dạng đã chuẩn hóa), có tiền tố 'huyết áp' để '40/90' không trùng chuỗi con của '140/90'. Không dùng bo_qua."
+}

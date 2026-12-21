@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import "@fontsource/be-vietnam-pro/400.css";
 import "@fontsource/be-vietnam-pro/500.css";
 import "@fontsource/be-vietnam-pro/600.css";
@@ -15,14 +16,12 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
-  const cssVars = Object.entries(loadTheme())
-    .map(([name, value]) => `--${name}:${value};`)
-    .join("");
+  // Bơm biến màu trực tiếp lên <html> (:root) thay vì <head><style> để tránh lệch hydration khi extension chèn <style> vào <head>.
+  const themeStyle = Object.fromEntries(
+    Object.entries(loadTheme()).map(([name, value]) => [`--${name}`, value]),
+  ) as CSSProperties;
   return (
-    <html lang="vi" className="h-full antialiased">
-      <head>
-        <style>{`:root{${cssVars}}`}</style>
-      </head>
+    <html lang="vi" className="h-full antialiased" style={themeStyle}>
       <body className="flex min-h-full flex-col">
         <Header provider={getProviderName()} />
         {children}

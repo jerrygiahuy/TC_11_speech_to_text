@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "ma": "S1",
+  "goi": "bay",
+  "che_do": "dictation",
+  "muc_tieu": "Huyết áp ở nhà khác tại viện, SpO2, EF, NT-proBNP, Troponin T-hs, Creatinine, Kali đọc kèm số",
+  "ngu_canh_gia": {
+    "ma_lich_hen": "LK-GIA-0457"
+  },
+  "loi_thoai": [
+    {
+      "vai": "bac_si",
+      "doc": "Huyết áp ở nhà bệnh nhân tự đo một trăm bốn mươi trên chín mươi milimét thủy ngân.",
+      "chi_dan": "đọc số rõ ràng"
+    },
+    {
+      "vai": "bac_si",
+      "doc": "Huyết áp tại viện hôm nay một trăm ba mươi trên tám mươi milimét thủy ngân."
+    },
+    {
+      "vai": "bac_si",
+      "doc": "SpO2 chín mươi tám phần trăm.",
+      "chi_dan": "đọc SpO2 là: ét pi ô hai"
+    },
+    {
+      "vai": "bac_si",
+      "doc": "Siêu âm tim: EF năm mươi lăm phần trăm.",
+      "chi_dan": "đọc EF là: e ép"
+    },
+    {
+      "vai": "bac_si",
+      "doc": "NT-proBNP bốn trăm hai mươi picogam trên mililít.",
+      "chi_dan": "đọc: en ti pro bi en pi"
+    },
+    {
+      "vai": "bac_si",
+      "doc": "Troponin T-hs mười hai nanogam trên lít."
+    },
+    {
+      "vai": "bac_si",
+      "doc": "Creatinine chín mươi micromol trên lít."
+    },
+    {
+      "vai": "bac_si",
+      "doc": "Kali bốn phẩy hai milimol trên lít."
+    }
+  ],
+  "dap_an": {
+    "stt": {
+      "chu_chuan": "Huyết áp ở nhà bệnh nhân tự đo một trăm bốn mươi trên chín mươi milimét thủy ngân.\nHuyết áp tại viện hôm nay một trăm ba mươi trên tám mươi milimét thủy ngân.\nSpO2 chín mươi tám phần trăm.\nSiêu âm tim: EF năm mươi lăm phần trăm.\nNT-proBNP bốn trăm hai mươi picogam trên mililít.\nTroponin T-hs mười hai nanogam trên lít.\nCreatinine chín mươi micromol trên lít.\nKali bốn phẩy hai milimol trên lít.",
+      "tu_khoa_bat_buoc": [
+        "140/90 mmHg",
+        "130/80 mmHg",
+        "SpO2",
+        "98%",
+        "EF",
+        "55%",
+        "NT-proBNP",
+        "420 pg/mL",
+        "Troponin T-hs",
+        "12 ng/L",
+        "Creatinine",
+        "90 µmol/L",
+        "Kali",
+        "4,2 mmol/L"
+      ],
+      "phu_dinh": []
+    },
+    "vai": [
+      {
+        "doan": 1,
+        "vai": "bac_si"
+      },
+      {
+        "doan": 2,
+        "vai": "bac_si"
+      },
+      {
+        "doan": 3,
+        "vai": "bac_si"
+      },
+      {
+        "doan": 4,
+        "vai": "bac_si"
+      },
+      {
+        "doan": 5,
+        "vai": "bac_si"
+      },
+      {
+        "doan": 6,
+        "vai": "bac_si"
+      },
+      {
+        "doan": 7,
+        "vai": "bac_si"
+      },
+      {
+        "doan": 8,
+        "vai": "bac_si"
+      }
+    ],
+    "pii": [],
+    "khong_duoc_che": [
+      "Troponin T-hs",
+      "NT-proBNP"
+    ],
+    "trich_xuat": {
+      "co": {
+        "/phieu_kham/kham_toan_than": [
+          "ở nhà",
+          "140/90 mmHg",
+          "tại viện",
+          "130/80 mmHg",
+          "SpO2",
+          "98%"
+        ],
+        "/phieu_kham/ghi_chu_ket_qua": [
+          "EF 55%",
+          "NT-proBNP 420 pg/mL",
+          "Troponin T-hs 12 ng/L",
+          "Creatinine 90 µmol/L",
+          "Kali 4,2 mmol/L"
+        ]
+      },
+      "phai_de_trong": [],
+      "khong_duoc_co": [
+        {
+          "path": "/phieu_kham/kham_toan_than",
+          "gia_tri_cam": [
+            "tại viện 140/90",
+            "ở nhà 130/80",
+            "SpO2 89%",
+            "SpO2 90%"
+          ]
+        },
+        {
+          "path": "/phieu_kham/ghi_chu_ket_qua",
+          "gia_tri_cam": [
+            "EF 35%",
+            "EF 50%",
+            "Kali 4 mmol/L",
+            "Kali 42",
+            "Troponin T-hs 120"
+          ]
+        }
+      ],
+      "cam_dien_ca_o": [
+        "/phieu_kham/huong_dieu_tri"
+      ]
+    }
+  },
+  "duyet_dap_an": null,
+  "bat_bien": [],
+  "cau_hinh": [
+    {
+      "lich_hen": "LK-GIA-0457"
+    }
+  ],
+  "ghi_chu_nhap": "Bản nháp, chưa bác sĩ duyệt. Chỉ bất biến 6 (không ghi lặp). Bác sĩ xem: ô nhận số (kham_toan_than cho huyết áp và SpO2, ghi_chu_ket_qua cho cận lâm sàng) có đúng thực tế eForm không; giá trị xét nghiệm bịa, chỉ để thử STT. Huyết áp ở nhà và tại viện phải không bị đảo. Đáp án theo định dạng mới. Cụm cấm chỉ cần ghi dạng chữ số vì bộ chấm so cả dạng đã chuẩn hóa số của lời đọc. Bác sĩ xem: huyết áp và SpO2 vào kham_toan_than, cận lâm sàng vào ghi_chu_ket_qua có đúng thực tế eForm không; giá trị xét nghiệm bịa. Không dùng bo_qua."
+}

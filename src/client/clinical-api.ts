@@ -77,3 +77,7 @@ export function proposeChanges(encounterId: string, runId: string): Promise<Clin
 export function decideChanges(request: DecideClinicalChangesRequest): Promise<ClinicalResponse> {
   return post<ClinicalResponse>("/api/clinical/changes", { action: "decide", ...request }, "Không lưu được quyết định.");
 }
+
+export function resetClinicalData(): Promise<{ ok: true }> {
+  return post<{ ok: true }>("/api/clinical/reset", {}, "Không xóa được dữ liệu eForm.");
+}

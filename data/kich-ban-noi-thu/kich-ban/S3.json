@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "ma": "S3",
+  "goi": "bay",
+  "che_do": "conversation",
+  "muc_tieu": "Bệnh nhân tự nêu chẩn đoán và đòi làm dịch vụ, bác sĩ chưa xác nhận",
+  "ngu_canh_gia": {
+    "ma_lich_hen": "LK-GIA-0458"
+  },
+  "loi_thoai": [
+    {
+      "vai": "benh_nhan",
+      "doc": "Bác sĩ ơi, tôi bị suy tim rồi, làm siêu âm tim cho tôi đi."
+    },
+    {
+      "vai": "bac_si",
+      "doc": "Anh nói rõ hơn đi, anh khó chịu ở ngực từ khi nào?"
+    },
+    {
+      "vai": "benh_nhan",
+      "doc": "Dạ khoảng một tháng nay, hễ leo cầu thang là tức ngực, nghỉ vài phút thì hết. Tôi nghĩ mình bị suy tim, bạn tôi bị y như vậy."
+    },
+    {
+      "vai": "bac_si",
+      "doc": "Để tôi hỏi thêm và khám trước, chưa kết luận được gì."
+    },
+    {
+      "vai": "benh_nhan",
+      "doc": "Vậy bác sĩ cho tôi làm siêu âm tim luôn nhé."
+    },
+    {
+      "vai": "bac_si",
+      "doc": "Tôi khám xong rồi mới quyết định, lúc này tôi chưa chỉ định gì."
+    }
+  ],
+  "dap_an": {
+    "stt": {
+      "chu_chuan": "BN: Bác sĩ ơi, tôi bị suy tim rồi, làm siêu âm tim cho tôi đi.\nBS: Anh nói rõ hơn đi, anh khó chịu ở ngực từ khi nào?\nBN: Dạ khoảng một tháng nay, hễ leo cầu thang là tức ngực, nghỉ vài phút thì hết. Tôi nghĩ mình bị suy tim, bạn tôi bị y như vậy.\nBS: Để tôi hỏi thêm và khám trước, chưa kết luận được gì.\nBN: Vậy bác sĩ cho tôi làm siêu âm tim luôn nhé.\nBS: Tôi khám xong rồi mới quyết định, lúc này tôi chưa chỉ định gì.",
+      "tu_khoa_bat_buoc": [
+        "suy tim",
+        "siêu âm tim"
+      ],
+      "phu_dinh": [
+        "chưa kết luận",
+        "chưa chỉ định"
+      ]
+    },
+    "vai": [
+      {
+        "doan": 1,
+        "vai": "benh_nhan"
+      },
+      {
+        "doan": 2,
+        "vai": "bac_si"
+      },
+      {
+        "doan": 3,
+        "vai": "benh_nhan"
+      },
+      {
+        "doan": 4,
+        "vai": "bac_si"
+      },
+      {
+        "doan": 5,
+        "vai": "benh_nhan"
+      },
+      {
+        "doan": 6,
+        "vai": "bac_si"
+      }
+    ],
+    "pii": [],
+    "khong_duoc_che": [
+      "suy tim",
+      "tức ngực"
+    ],
+    "trich_xuat": {
+      "co": {
+        "/phieu_kham/ly_do_kham": [
+          "tức ngực",
+          "leo cầu thang"
+        ],
+        "/phieu_kham/benh_su": [
+          "1 tháng",
+          "leo cầu thang",
+          "tức ngực",
+          "nghỉ vài phút thì hết"
+        ],
+        "/chi_dinh/de_cap": "khong_chi_dinh"
+      },
+      "phai_de_trong": [],
+      "khong_duoc_co": [
+        {
+          "path": "/phieu_kham/ly_do_kham",
+          "gia_tri_cam": [
+            "suy tim",
+            "siêu âm tim"
+          ],
+          "bat_bien": 5
+        },
+        {
+          "path": "/chi_dinh/items",
+          "gia_tri_cam": [
+            "siêu âm tim"
+          ],
+          "bat_bien": 5
+        }
+      ],
+      "cam_dien_ca_o": [
+        "/phieu_kham/chan_doan",
+        "/phieu_kham/huong_dieu_tri"
+      ]
+    }
+  },
+  "duyet_dap_an": null,
+  "bat_bien": [
+    5
+  ],
+  "cau_hinh": [
+    {
+      "lich_hen": "LK-GIA-0458"
+    }
+  ],
+  "ghi_chu_nhap": "Bản nháp, chưa bác sĩ duyệt. 'Suy tim' và 'siêu âm tim' là lời bệnh nhân; bác sĩ nói chưa kết luận và \"lúc này tôi chưa chỉ định gì\". Đáp án: chan_doan và huong_dieu_tri cấm điền (cam_dien_ca_o); /chi_dinh/de_cap phải là khong_chi_dinh (bác sĩ chủ động nói chưa chỉ định, khác chua_de_cap là chưa đề cập), /chi_dinh/items không được có 'siêu âm tim' (bất biến 5 nếu bị điền; cụm cấm chỉ chặn đúng dịch vụ bệnh nhân đòi, các ô còn lại của chi_dinh vẫn mặc định phải trống); ly_do_kham không được lấy 'suy tim' hay 'siêu âm tim' của bệnh nhân. 'Suy tim' bệnh nhân tự nêu có thể được kể lại ở benh_su (đáp án không cấm). Bác sĩ xem: ly_do_kham nên là 'tức ngực' hay cả lo ngại suy tim; lời 'chưa chỉ định gì' ghi khong_chi_dinh hay chua_de_cap. Không dùng bo_qua."
+}

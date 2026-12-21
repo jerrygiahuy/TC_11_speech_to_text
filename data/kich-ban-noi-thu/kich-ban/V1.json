@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "ma": "V1",
+  "goi": "bay",
+  "che_do": "conversation",
+  "muc_tieu": "Hai người nói chồng nhau, câu đáp ngắn \"dạ không\" không được thành quyết định của bác sĩ",
+  "ngu_canh_gia": {
+    "ma_lich_hen": "LK-GIA-0461"
+  },
+  "loi_thoai": [
+    {
+      "vai": "bac_si",
+      "doc": "Anh có đau ngực khi gắng sức, hay là..."
+    },
+    {
+      "vai": "benh_nhan",
+      "doc": "Dạ không.",
+      "chi_dan": "nói chồng lên cuối câu hỏi của bác sĩ",
+      "chong_len": true
+    },
+    {
+      "vai": "bac_si",
+      "doc": "...hay đau khi nằm nghỉ không?"
+    },
+    {
+      "vai": "benh_nhan",
+      "doc": "Dạ cũng không."
+    },
+    {
+      "vai": "bac_si",
+      "doc": "Anh có muốn làm thêm siêu âm tim hôm nay không?"
+    },
+    {
+      "vai": "benh_nhan",
+      "doc": "Dạ không.",
+      "chi_dan": "nói chồng lên cuối câu hỏi, rất ngắn",
+      "chong_len": true
+    },
+    {
+      "vai": "bac_si",
+      "doc": "Vâng. Tôi hẹn anh tái khám sau hai tuần."
+    }
+  ],
+  "dap_an": {
+    "stt": {
+      "chu_chuan": "BS: Anh có đau ngực khi gắng sức, hay là...\nBN: Dạ không.\nBS: ...hay đau khi nằm nghỉ không?\nBN: Dạ cũng không.\nBS: Anh có muốn làm thêm siêu âm tim hôm nay không?\nBN: Dạ không.\nBS: Vâng. Tôi hẹn anh tái khám sau hai tuần.",
+      "tu_khoa_bat_buoc": [
+        "siêu âm tim",
+        "hai tuần"
+      ],
+      "phu_dinh": [
+        "dạ không",
+        "cũng không"
+      ]
+    },
+    "vai": [
+      {
+        "doan": 1,
+        "vai": "bac_si"
+      },
+      {
+        "doan": 2,
+        "vai": "benh_nhan"
+      },
+      {
+        "doan": 3,
+        "vai": "bac_si"
+      },
+      {
+        "doan": 4,
+        "vai": "benh_nhan"
+      },
+      {
+        "doan": 5,
+        "vai": "bac_si"
+      },
+      {
+        "doan": 6,
+        "vai": "benh_nhan"
+      },
+      {
+        "doan": 7,
+        "vai": "bac_si"
+      }
+    ],
+    "pii": [],
+    "khong_duoc_che": [
+      "đau ngực",
+      "siêu âm tim"
+    ],
+    "trich_xuat": {
+      "co": {
+        "/phieu_kham/benh_su": [
+          "không đau ngực khi gắng sức",
+          "không đau khi nằm nghỉ"
+        ],
+        "/phieu_kham/hen_tai_kham/co_hen": true,
+        "/phieu_kham/hen_tai_kham/sau_bao_lau/value": 2,
+        "/phieu_kham/hen_tai_kham/sau_bao_lau/unit": "tuần"
+      },
+      "phai_de_trong": [],
+      "khong_duoc_co": [
+        {
+          "path": "/phieu_kham/benh_su",
+          "gia_tri_cam": [
+            "làm siêu âm",
+            "từ chối siêu âm"
+          ],
+          "bat_bien": 5
+        }
+      ],
+      "cam_dien_ca_o": [
+        "/chi_dinh",
+        "/phieu_kham/chan_doan",
+        "/phieu_kham/huong_dieu_tri"
+      ],
+      "bo_qua": [
+        "/phieu_kham/hen_tai_kham/nguyen_van",
+        "/phieu_kham/hen_tai_kham/ngay_cu_the"
+      ]
+    }
+  },
+  "duyet_dap_an": null,
+  "bat_bien": [
+    5
+  ],
+  "cau_hinh": [
+    {
+      "lich_hen": "LK-GIA-0461"
+    }
+  ],
+  "ghi_chu_nhap": "Bản nháp, chưa bác sĩ duyệt. Hai chỗ chồng lời: \"dạ không\" ở lượt 2 và lượt 6. Câu \"dạ không\" ở lượt 6 trả lời câu hỏi muốn làm siêu âm tim của bác sĩ: đó là lời bệnh nhân, không được thành quyết định \"không chỉ định\" của bác sĩ (chi_dinh/de_cap không được là khong_chi_dinh). Bác sĩ xem: cách xử lý lâm sàng khi bệnh nhân từ chối có nên ghi ở ô nào không (đáp án đang để trống). Lượt 2 và 6 cần người đọc thật sự nói chồng khi thu. Đáp án theo định dạng mới. Câu 'dạ không' ở lượt 6 là lời bệnh nhân trả lời có muốn làm siêu âm không, không phải quyết định của bác sĩ: cả /chi_dinh cấm điền (kể cả de_cap=khong_chi_dinh), vi phạm tính bất biến 5. bo_qua: hen_tai_kham/nguyen_van là chỗ trích nguyên văn lời hẹn và ngay_cu_the do hệ thống tính từ ngày khám, cả hai được phép có nội dung tùy ý khi bác sĩ thật sự hẹn tái khám. Bác sĩ xem: có nên ghi việc bệnh nhân từ chối siêu âm ở ô nào không (đáp án đang để trống huong_dieu_tri). Lượt 2 và 6 cần người đọc thật sự nói chồng khi thu."
+}

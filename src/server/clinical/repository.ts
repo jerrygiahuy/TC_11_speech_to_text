@@ -12,13 +12,30 @@ export class ClinicalError extends Error {
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
+function isAllowedHost(hostname: string): boolean {
+  const h = hostname.toLowerCase();
+  if (["localhost", "127.0.0.1", "[::1]"].includes(h)) return true;
+  const tunnel = process.env.DEMO_TUNNEL_HOST?.trim().toLowerCase();
+  if (!tunnel) return false;
+  return tunnel.startsWith(".") ? h.endsWith(tunnel) && h.length > tunnel.length : h === tunnel;
+}
+
 /** Local synthetic-data prototype boundary. This is not a replacement for HIS authentication. */
 export function assertLocalDemoRequest(request: Request) {
   const url = new URL(request.url);
-  if (!["localhost", "127.0.0.1", "[::1]"].includes(url.hostname)) throw new ClinicalError("Hồ sơ JSON hiện chỉ dùng cho prototype chạy trên máy cục bộ.", 403);
+  const fwdHost = (request.headers.get("x-forwarded-host") || request.headers.get("host") || url.host).split(",")[0].trim();
+  const effectiveHostname = fwdHost.replace(/:\d+$/, "");
+  if (!isAllowedHost(effectiveHostname)) throw new ClinicalError("Hồ sơ JSON hiện chỉ dùng cho prototype chạy trên máy cục bộ.", 403);
   const origin = request.headers.get("origin");
   const site = request.headers.get("sec-fetch-site");
-  if ((origin && origin !== url.origin) || site === "cross-site") throw new ClinicalError("Nguồn yêu cầu không hợp lệ.", 403);
+  if (origin) {
+    let o: URL;
+    try { o = new URL(origin); } catch { throw new ClinicalError("Nguồn yêu cầu không hợp lệ.", 403); }
+    if (!isAllowedHost(o.hostname) || o.host.toLowerCase() !== fwdHost.toLowerCase()) {
+      throw new ClinicalError("Nguồn yêu cầu không hợp lệ.", 403);
+    }
+  }
+  if (site === "cross-site") throw new ClinicalError("Nguồn yêu cầu không hợp lệ.", 403);
 }
 
 export class ClinicalRepository {

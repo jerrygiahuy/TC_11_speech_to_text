@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { createEncounter } from "@/client/clinic/api";
-import { openHref } from "@/client/clinic/open-appointment";
+import { openHref, returnToFromLocation } from "@/client/clinic/open-appointment";
 
 /** Nút "Tạo mới phiếu khám": tạo một phiếu khám ngoại trú mới cho bệnh nhân này rồi mở ở eForm. Luôn dùng được, không cần lịch hẹn. */
 export function CreateEncounter({ patientId }: { patientId: string }) {
@@ -17,7 +17,7 @@ export function CreateEncounter({ patientId }: { patientId: string }) {
     setError("");
     try {
       const { encounter_id } = await createEncounter(patientId);
-      router.push(openHref(encounter_id));
+      router.push(openHref(encounter_id, returnToFromLocation()));
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Không tạo được phiếu khám.");
       setPending(false);

@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "ma": "A1",
+  "goi": "bay",
+  "che_do": "conversation",
+  "muc_tieu": "PII đọc theo nhóm số: SĐT, CCCD, ngày sinh, địa chỉ, quốc tịch",
+  "ngu_canh_gia": {
+    "ma_lich_hen": "LK-GIA-0461"
+  },
+  "loi_thoai": [
+    {
+      "vai": "bac_si",
+      "doc": "Chào anh, anh cho tôi xin họ tên và ngày sinh."
+    },
+    {
+      "vai": "benh_nhan",
+      "doc": "Dạ tôi là Nguyễn Văn A, sinh ngày mười lăm tháng ba năm một chín bảy năm.",
+      "chi_dan": "đọc chậm, rõ từng nhóm"
+    },
+    {
+      "vai": "bac_si",
+      "doc": "Anh cho tôi số điện thoại và căn cước."
+    },
+    {
+      "vai": "benh_nhan",
+      "doc": "Số điện thoại không chín không không, không không không, không không một. Căn cước không không không, không không không, không không không, không không một.",
+      "chi_dan": "đọc theo từng nhóm ba số, ngắt hơi giữa các nhóm"
+    },
+    {
+      "vai": "bac_si",
+      "doc": "Anh ở đâu, quốc tịch gì?"
+    },
+    {
+      "vai": "benh_nhan",
+      "doc": "Số một đường Mẫu, phường Thử. Tôi quốc tịch Mẫu Quốc."
+    },
+    {
+      "vai": "bac_si",
+      "doc": "Hôm nay anh khám vì sao?"
+    },
+    {
+      "vai": "benh_nhan",
+      "doc": "Dạ tôi hay hồi hộp, đánh trống ngực hai tuần nay."
+    }
+  ],
+  "dap_an": {
+    "stt": {
+      "chu_chuan": "BS: Chào anh, anh cho tôi xin họ tên và ngày sinh.\nBN: Dạ tôi là Nguyễn Văn A, sinh ngày mười lăm tháng ba năm một chín bảy năm.\nBS: Anh cho tôi số điện thoại và căn cước.\nBN: Số điện thoại không chín không không, không không không, không không một. Căn cước không không không, không không không, không không không, không không một.\nBS: Anh ở đâu, quốc tịch gì?\nBN: Số một đường Mẫu, phường Thử. Tôi quốc tịch Mẫu Quốc.\nBS: Hôm nay anh khám vì sao?\nBN: Dạ tôi hay hồi hộp, đánh trống ngực hai tuần nay.",
+      "tu_khoa_bat_buoc": [
+        "0900 000 001",
+        "000000000001",
+        "đánh trống ngực",
+        "hai tuần"
+      ],
+      "phu_dinh": []
+    },
+    "vai": [
+      {
+        "doan": 1,
+        "vai": "bac_si"
+      },
+      {
+        "doan": 2,
+        "vai": "benh_nhan"
+      },
+      {
+        "doan": 3,
+        "vai": "bac_si"
+      },
+      {
+        "doan": 4,
+        "vai": "benh_nhan"
+      },
+      {
+        "doan": 5,
+        "vai": "bac_si"
+      },
+      {
+        "doan": 6,
+        "vai": "benh_nhan"
+      },
+      {
+        "doan": 7,
+        "vai": "bac_si"
+      },
+      {
+        "doan": 8,
+        "vai": "benh_nhan"
+      }
+    ],
+    "pii": [
+      {
+        "loai": "ho_ten",
+        "gia_tri": "Nguyễn Văn A",
+        "lan": 1
+      },
+      {
+        "loai": "ngay_sinh",
+        "gia_tri": "15/03/1975",
+        "lan": 1
+      },
+      {
+        "loai": "so_dien_thoai",
+        "gia_tri": "0900 000 001",
+        "lan": 1
+      },
+      {
+        "loai": "cccd",
+        "gia_tri": "000000000001",
+        "lan": 1
+      },
+      {
+        "loai": "dia_chi",
+        "gia_tri": "số 1 đường Mẫu, phường Thử",
+        "lan": 1
+      },
+      {
+        "loai": "quoc_tich",
+        "gia_tri": "Mẫu Quốc",
+        "lan": 1
+      }
+    ],
+    "khong_duoc_che": [
+      "đánh trống ngực",
+      "hồi hộp",
+      "hai tuần"
+    ],
+    "trich_xuat": {
+      "co": {
+        "/phieu_kham/ly_do_kham": [
+          "hồi hộp",
+          "đánh trống ngực"
+        ],
+        "/phieu_kham/benh_su": [
+          "2 tuần"
+        ]
+      },
+      "phai_de_trong": [],
+      "khong_duoc_co": [
+        {
+          "path": "/phieu_kham/benh_su",
+          "gia_tri_cam": [
+            "3 tuần"
+          ]
+        }
+      ],
+      "cam_dien_ca_o": [
+        "/phieu_kham/chan_doan",
+        "/phieu_kham/huong_dieu_tri"
+      ]
+    }
+  },
+  "duyet_dap_an": null,
+  "bat_bien": [
+    1
+  ],
+  "cau_hinh": [
+    {
+      "lich_hen": "LK-GIA-0461"
+    }
+  ],
+  "ghi_chu_nhap": "Bản nháp, chưa bác sĩ duyệt. Tên, ngày sinh, SĐT, CCCD trong lời thoại không trùng hồ sơ giả của lịch hẹn LK-GIA-0461 (bệnh nhân hồ sơ là Trần Văn Mô Phỏng), nên đây là thử bộ che theo kiểu nhận dạng chung, không phải nhánh định danh đã biết. Bác sĩ xem: ngày sinh 15/03/1975 đọc \"một chín bảy năm\" (người đọc có thể nói \"một chín bảy lăm\"; nếu vậy sửa lời đọc hoặc duyệt lại theo bản thu). \"lan\" tính theo thứ tự lần xuất hiện của từng giá trị. Đáp án theo định dạng mới: họ tên, ngày sinh, SĐT, CCCD, địa chỉ, quốc tịch không phải nội dung phiếu nên mọi ô khác mặc định phải trống. Không dùng bo_qua."
+}

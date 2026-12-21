@@ -1,0 +1,15 @@
+node_modules
+.next
+.venv-stt
+.venv-ner-train
+.cache-stt
+.git
+.tmp
+logs
+temp-1
+data/sessions/*
+!data/sessions/.gitkeep
+models
+*.tsbuildinfo
+.env.local
+.env*.local

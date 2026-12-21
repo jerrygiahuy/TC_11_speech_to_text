@@ -3,8 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { openContinuousSession, type ContinuousCapture, type SttResult } from "@/lib/stt/continuous";
 import { SpeakerSessionClient } from "@/lib/stt/speaker-client";
-import { reviseWords, type SpeakerWord } from "@/lib/stt/speakers";
-import { ghepTheoNguoiNoi } from "@/shared/clinical/vai-tro-nguoi-noi";
+import { taoBoGhepChu } from "@/lib/stt/ghep-chu";
 import type { RecordingBinding } from "@/shared/clinical/recording";
 import type { MicButtonProps } from "./MicButton";
 import { GIAO_DIEN_MIC, NoiDungMic } from "./mic-ui";
@@ -13,13 +12,13 @@ const ERRORS: Record<string, string> = {
   DENOISE_NOT_READY: "DeepFilterNet3 chưa sẵn sàng. Cài runtime và tải model local rồi thử lại.",
   DENOISE_RUNTIME_MISSING: "Chưa có runtime DeepFilterNet3. Chạy npm run stt:denoise:setup rồi thử lại.",
   DENOISE_MODEL_MISSING: "Chưa có model DeepFilterNet3. Chạy npm run stt:denoise:setup rồi thử lại.",
-  DENOISE_INVALID_AUDIO: "Audio đầu vào khử nhiễu không hợp lệ. Thử thu lại hoặc chọn file WAV khác.",
-  DENOISE_INVALID_OUTPUT: "WAV sau khử nhiễu không hợp lệ. Xem logs/stt-backend.err.log hoặc tắt khử nhiễu để thử lại.",
-  DENOISE_OUTPUT_INVALID: "WAV sau khử nhiễu không hợp lệ. Xem logs/stt-backend.err.log hoặc tắt khử nhiễu để thử lại.",
-  DENOISE_MODE_INVALID: "Chế độ khử nhiễu không hợp lệ. Chọn lại Tắt hoặc DeepFilterNet3.",
-  DENOISE_MODE_CONFLICT: "Chế độ khử nhiễu của phiên đã thay đổi. Kết thúc và mở phiên mới.",
-  DENOISE_FAILED: "Khử nhiễu thất bại. Xem logs/stt-backend.err.log hoặc tắt khử nhiễu để thử lại.",
-  DENOISE_TIMEOUT: "Khử nhiễu quá thời gian chờ. Dừng phiên và thử lại.",
+  DENOISE_INVALID_AUDIO: "Âm thanh thu được không hợp lệ để khử nhiễu. Thử thu lại.",
+  DENOISE_INVALID_OUTPUT: "Khử nhiễu thất bại. Thử lại; nếu vẫn lỗi, khởi động lại dịch vụ STT.",
+  DENOISE_OUTPUT_INVALID: "Khử nhiễu thất bại. Thử lại; nếu vẫn lỗi, khởi động lại dịch vụ STT.",
+  DENOISE_MODE_INVALID: "Dịch vụ STT không hỗ trợ chế độ khử nhiễu này. Kiểm tra phiên bản dịch vụ STT.",
+  DENOISE_MODE_CONFLICT: "Chế độ khử nhiễu của phiên đã thay đổi; micro đã dừng. Bấm micro để mở phiên mới.",
+  DENOISE_FAILED: "Khử nhiễu thất bại. Thử lại; nếu vẫn lỗi, khởi động lại dịch vụ STT.",
+  DENOISE_TIMEOUT: "Khử nhiễu quá thời gian chờ; micro đã dừng. Bấm micro để thử lại.",
   STT_BACKEND_UNAVAILABLE: "Chưa kết nối được STT local. Chạy npm run stt:start rồi thử lại.",
   STT_MODEL_MISSING: "Chưa có model STT. Chạy npm run stt:setup rồi thử lại.",
   STT_VAD_MODEL_MISSING: "Chưa có model VAD. Chạy npm run stt:setup rồi thử lại.",
@@ -29,11 +28,11 @@ const ERRORS: Record<string, string> = {
   NotFoundError: "Không tìm thấy micro. Kết nối micro rồi thử lại.",
 };
 
-const SEGMENT_FRAMES = 40000;
+const SEGMENT_FRAMES = 80000;
 
 function describe(error: unknown) {
   const code = error instanceof DOMException ? error.name : error instanceof Error ? error.message : "";
-  return ERRORS[code] || `Không nhận dạng được${code ? ` (${code})` : ""}. Thử lại hoặc tắt khử nhiễu.`;
+  return ERRORS[code] || `Không nhận dạng được${code ? ` (${code})` : ""}. Thử lại.`;
 }
 
 /** Stable text only is committed to clinical inputs; the revisable tail stays in the preview. */
@@ -69,9 +68,7 @@ export function DenoisedMic({ onStart, onText, onStop, onInterim, onGiongBacSi, 
     let binding: RecordingBinding | undefined;
     let started = false;
     let settled = false;
-    let words: SpeakerWord[] = [];
-    let emittedUntil = 0;
-    let lastSpeaker: number | null | undefined;
+    const boGhep = taoBoGhepChu();
     const active = () => current === generation.current;
     const settle = () => {
       if (!active() || settled) return;
@@ -82,19 +79,9 @@ export function DenoisedMic({ onStart, onText, onStop, onInterim, onGiongBacSi, 
     };
     const accept = (part: SttResult) => {
       if (!active()) return;
-      words = reviseWords(words, { replace_from_ms: part.replace_from_ms ?? 0, words: part.words ?? [] });
-      const boundary = part.final ? Infinity : (part.stable_until_ms ?? 0);
-      const committed = words.filter((word) => word.start_ms >= emittedUntil && word.start_ms < boundary);
-      // Chữ theo lượt kèm nhãn tạm "Người nói N:"; dừng ghi thì TroLyAi đổi nhãn thành BS/BN theo nội dung.
-      if (committed.length) {
-        const ghep = ghepTheoNguoiNoi(committed, lastSpeaker);
-        lastSpeaker = ghep.cuoi;
-        callbacks.current.onText(ghep.text, binding);
-      }
-      // The server replaces words by start_ms; using end_ms would lose words crossing the boundary.
-      emittedUntil = Math.max(emittedUntil, boundary);
-      words = words.filter((word) => word.start_ms >= boundary);
-      showInterim(ghepTheoNguoiNoi(words, lastSpeaker).text);
+      const { chuChot, chuTam } = boGhep.nhan(part);
+      if (chuChot !== null) callbacks.current.onText(chuChot, binding);
+      showInterim(chuTam);
     };
     try {
       // Giữ chỗ phiên trước khi mở micro; lỗi giữ chỗ (tab khác đang dùng micro) thì không thu.
@@ -140,9 +127,10 @@ export function DenoisedMic({ onStart, onText, onStop, onInterim, onGiongBacSi, 
       if (binding) onCaptureReady?.({ stop: () => stopCapture(), cancel: () => { capture.current?.cancel(); } }, binding);
     } catch (cause) {
       capture.current?.cancel(); controller.abort();
-      await session?.close();
       if (binding) onCaptureFailed?.(binding);
       if (active()) { setError(describe(cause)); settle(); }
+      // Dọn phiên STT ở nền: close() tự bắt lỗi và có giới hạn thời gian, không giữ nút ở "Đang mở micro".
+      void session?.close();
     }
   }
 

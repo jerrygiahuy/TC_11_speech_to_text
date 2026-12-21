@@ -9,6 +9,7 @@ import { encounterAgeMonths, getDemoClinicalActor, resolveEncounterContext, reso
 import { ClinicalError, ClinicalRepository } from "./repository";
 import { applyClinicalChanges, proposeClinicalChanges, StaleChangeError, type ClinicalChangeSet } from "@/shared/clinical/changes";
 import { loadClinicalRun } from "./extraction";
+import { tomTatLoi } from "./tom-tat-loi";
 
 const repository = new ClinicalRepository();
 const LIFECYCLE = new Set<Encounter["status"]>(["cho_kq_cls", "hoan_thanh_kham"]);
@@ -221,9 +222,12 @@ export function approveClinicalForActor(actor: ClinicalActor, value: unknown, st
   return { record, snapshot: projectEform(record), context, data };
 }
 
-export function clinicalResponse(error: unknown): Response {
+export function clinicalResponse(error: unknown, nguCanh?: string): Response {
   if (error instanceof ClinicalError) return Response.json({ error: error.message }, { status: error.status });
   if (error instanceof z.ZodError) return Response.json({ error: "Dữ liệu không đúng cấu trúc phiếu khám/chỉ định. Hãy kiểm tra các trường nhập." }, { status: 400 });
   // Never return/log patient content or full filesystem paths in validation/provider errors.
+  // Log chẩn đoán chỉ gồm tên/mã lỗi, syscall, errno và ngữ cảnh, đều thuộc danh sách cố định (xem tom-tat-loi.ts), không message/đường dẫn.
+  // Ghi log không bao giờ được đổi kết quả trả về.
+  try { console.error("[clinical] Lỗi không lường trước:", { ...tomTatLoi(error), ...(nguCanh ? { ngu_canh: nguCanh } : {}) }); } catch { /* bỏ qua */ }
   return Response.json({ error: "Không lưu hoặc đọc được hồ sơ. Kiểm tra dữ liệu, số lượng, danh mục rồi thử lại." }, { status: 422 });
 }

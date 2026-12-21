@@ -1,6 +1,7 @@
 "use client";
 
 import { MO_PHONG, useEform } from "@/client/eform/EformContext";
+import { anchorChiDinh } from "@/client/eform/cho-can-xem";
 import { BTN_OUTLINE, SourceBadge } from "@/client/eform/fields";
 import { GoiYTheoChanDoan } from "@/client/eform/GoiYTheoChanDoan";
 import { TimDanhMuc } from "@/client/eform/TimDanhMuc";
@@ -72,12 +73,22 @@ export function ChiDinhTab({ rows, onChange, onSave, saving, noServices, onNoSer
                 </thead>
                 <tbody>
                   {rows.map((row, index) => (
-                    <tr key={`${row.ma}-${index}`} className={`align-top ${row.nguon === "xem" ? "bg-xem-nhat [&>td:first-child]:shadow-[inset_3px_0_0_var(--xem)]" : row.nguon === "ai" ? "bg-tim-nhat [&>td:first-child]:shadow-[inset_3px_0_0_var(--ai_tim)]" : ""}`}>
+                    <tr key={`${row.ma}-${index}`} id={anchorChiDinh(index)} className={`align-top ${row.nguon === "xem" ? "bg-xem-nhat [&>td:first-child]:shadow-[inset_3px_0_0_var(--xem)]" : row.nguon === "ai" ? "bg-tim-nhat [&>td:first-child]:shadow-[inset_3px_0_0_var(--ai_tim)]" : ""}`}>
                       <td className="border-b border-ef-vien px-2.5 py-2">
                         <div className="flex flex-wrap items-center gap-1.5">
                           <span className="font-semibold">{row.ma || "Chưa có mã"}</span>
                           <span>– {row.ten}</span>
                           <SourceBadge nguon={row.nguon} />
+                          {row.nguon === "xem" && (
+                            <button
+                              type="button"
+                              title="Dịch vụ đã đúng, bỏ đánh dấu cần xem lại"
+                              onClick={() => onChange(rows.map((r, i) => (i === index ? { ...r, nguon: "ai" } : r)))}
+                              className="rounded-full border border-xem/50 bg-white px-2 py-px text-[11px] font-semibold text-xem hover:bg-xem-nhat focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ef-xanh"
+                            >
+                              ✓ Đúng
+                            </button>
+                          )}
                         </div>
                         <div className="mt-1 flex flex-wrap gap-2">
                           <input aria-label={`Vị trí ${row.ten}`} className={`${CELL} max-w-48`} placeholder="Vị trí" value={row.vi_tri ?? ""} onChange={event => update(index, { vi_tri: event.target.value })} />

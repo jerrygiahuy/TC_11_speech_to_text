@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { getHistoricalEncounter } from "@/client/clinic/api";
 import { ClinicDialog } from "@/client/clinic/ClinicDialog";
-import { openHref } from "@/client/clinic/open-appointment";
+import { openHref, returnToFromLocation } from "@/client/clinic/open-appointment";
 import { historyNavigation } from "@/shared/clinic/history";
 import type { HistoricalEncounterViewModel, HistorySummary } from "@/shared/clinic/types";
 import { HistoricalEncounterView } from "./HistoricalEncounterView";
@@ -50,7 +50,7 @@ export function EncounterHistoryDialog({
     setNote(null);
     try {
       const response = await fetch(`/api/clinical/encounters/${encodeURIComponent(selectedId)}`, { cache: "no-store" });
-      if (response.ok) return router.push(openHref(selectedId));
+      if (response.ok) return router.push(openHref(selectedId, returnToFromLocation()));
     } catch {
       /* rơi xuống thông báo bên dưới */
     }

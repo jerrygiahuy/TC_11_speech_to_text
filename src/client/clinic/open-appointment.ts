@@ -1,4 +1,5 @@
 // Chọn hành động mở phiếu từ danh sách lịch đủ điều kiện. Danh sách do server lọc; client không tự quyết quyền.
+import { safeReturnTo } from "@/shared/clinic/links";
 import type { AppointmentItem } from "@/shared/clinic/types";
 
 export type OpenAction =
@@ -17,8 +18,16 @@ export function chooseAppointment(items: AppointmentItem[], selectedAppointmentI
   return { action: "pick", appointmentId: null };
 }
 
-export function openHref(encounterId: string): string {
-  return `/?ho_so=${encodeURIComponent(encounterId)}`;
+export function openHref(encounterId: string, returnTo?: string | null): string {
+  const base = `/?ho_so=${encodeURIComponent(encounterId)}`;
+  // return_to chỉ nhận đường nội bộ đã qua safeReturnTo; eForm dùng nó cho nút "Quay lại".
+  return returnTo ? `${base}&return_to=${encodeURIComponent(safeReturnTo(returnTo))}` : base;
+}
+
+/** Trang hồ sơ bệnh nhân đã mang sẵn ?return_to=<lịch khám>; lấy lại để chuyền tiếp sang eForm. */
+export function returnToFromLocation(): string | null {
+  if (typeof window === "undefined") return null;
+  return new URLSearchParams(window.location.search).get("return_to");
 }
 
 const REASON_TEXT = {

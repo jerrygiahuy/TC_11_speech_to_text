@@ -50,6 +50,12 @@ function BanDaChe({ text }: { text: string }) {
 }
 const usable = (session: RecordingSession) => session.content_state !== "discarded";
 
+const GIAI_DOAN_VI: Record<string, string> = { ban_dau: "Ban đầu", ra_vien: "Ra viện", chua_ro: "Chưa rõ giai đoạn" };
+const VAI_TRO_CD_VI: Record<string, string> = { chinh: "chẩn đoán chính", kem_theo: "chẩn đoán kèm theo", chua_ro: "chưa rõ vai trò" };
+const MUC_DO_VI: Record<string, string> = { xac_dinh: "xác định", nghi_ngo: "nghi ngờ", chua_ro: "chưa rõ mức độ" };
+const TRANG_THAI_THUOC_VI: Record<string, string> = { dang_dung: "đang dùng", da_ngung: "đã ngừng", chua_ro: "chưa rõ" };
+const TRANG_THAI_DI_UNG_VI: Record<string, string> = { co: "Có", khong: "Không", khong_xac_dinh: "Không xác định" };
+
 export function TroLyAi({ bridge, dirty, onDecided, onBatDau, onOpenTab, soChiDinh, vanBanDau, hoiThoai }: Props) {
   // Ô nhập giữ chữ gốc, chỉ nằm trong bộ nhớ trình duyệt; máy chủ là nơi duy nhất che trước khi tạo bản nháp.
   const [text, setText] = useState(() => vanBanDau ?? "");
@@ -203,7 +209,7 @@ export function TroLyAi({ bridge, dirty, onDecided, onBatDau, onOpenTab, soChiDi
         <div className="px-4 py-4"><p role="status" className="text-xs text-ef-phu">Trợ lý lâm sàng chỉ hoạt động trong một lượt khám đã mở. Trang trình diễn không ghi hồ sơ.</p></div>
       ) : (
       <div className="space-y-3 px-4 py-4">
-        {!canWrite && <p role="status" className="rounded-md bg-ef-nen px-3 py-2 text-xs text-ef-phu">Lượt khám không ở trạng thái Đang khám nên chưa ghi âm hoặc nhập nội dung mới. Chọn Tiếp tục khám để làm tiếp.</p>}
+        {!canWrite && <p role="status" className="rounded-md bg-ef-nen px-3 py-2 text-xs text-ef-phu">Lượt khám không ở trạng thái Đang khám nên chưa ghi âm hoặc nhập nội dung mới. Bấm viên “Đang khám” ở thanh dưới cùng để khám tiếp.</p>}
         <fieldset className="space-y-1.5">
           <legend className="mb-1 text-xs font-semibold text-ef-chu">Cách ghi nhận</legend>
           <label className="mr-4 inline-flex items-center gap-1.5"><input type="radio" name="clinical-mode" checked={mode === "conversation"} onChange={() => { invalidate(); setMode("conversation"); }} /> Hội thoại</label>
@@ -249,9 +255,9 @@ export function TroLyAi({ bridge, dirty, onDecided, onBatDau, onOpenTab, soChiDi
         {extraction && <section className="space-y-3 border-t border-ef-vien pt-3" aria-label="Bản nháp lâm sàng">
           <h3 className="font-semibold text-ef-chu">Bản nháp · bác sĩ cần duyệt</h3>
           <p><span className="font-medium">Tóm tắt:</span> {extraction.draft.tom_tat || "Chưa có tóm tắt."}</p>
-          {extraction.draft.phieu_kham.chan_doan.length > 0 && <div><h4 className="font-medium">Chẩn đoán được nhắc đến</h4><ul className="list-disc space-y-1 pl-5">{extraction.draft.phieu_kham.chan_doan.map((diagnosis, index) => <li key={index}>{diagnosis.giai_doan} · {diagnosis.vai_tro}: {diagnosis.mo_ta || "Chưa rõ mô tả"} ({diagnosis.muc_do_khang_dinh || "chưa rõ mức độ"})</li>)}</ul></div>}
-          {(extraction.draft.phieu_kham.co_thuoc_dang_dung || extraction.draft.phieu_kham.thuoc_dang_dung.length > 0) && <div><h4 className="font-medium">Thuốc đang dùng</h4>{extraction.draft.phieu_kham.thuoc_dang_dung.length ? <ul className="list-disc space-y-1 pl-5">{extraction.draft.phieu_kham.thuoc_dang_dung.map((medication, index) => <li key={index}>{[medication.ten, medication.ham_luong, medication.cach_dung, medication.trang_thai].filter(Boolean).join(" · ") || "Thiếu chi tiết"}</li>)}</ul> : <p>Được nhắc đến nhưng chưa có chi tiết.</p>}</div>}
-          {extraction.draft.phieu_kham.di_ung.trang_thai !== "chua_de_cap" && <p><span className="font-medium">Dị ứng:</span> {[extraction.draft.phieu_kham.di_ung.trang_thai, ...extraction.draft.phieu_kham.di_ung.loai, extraction.draft.phieu_kham.di_ung.mo_ta].filter(Boolean).join(" · ")}</p>}
+          {extraction.draft.phieu_kham.chan_doan.length > 0 && <div><h4 className="font-medium">Chẩn đoán được nhắc đến</h4><ul className="list-disc space-y-1 pl-5">{extraction.draft.phieu_kham.chan_doan.map((diagnosis, index) => <li key={index}>{GIAI_DOAN_VI[diagnosis.giai_doan] ?? diagnosis.giai_doan} · {VAI_TRO_CD_VI[diagnosis.vai_tro] ?? diagnosis.vai_tro}: {diagnosis.mo_ta || "Chưa rõ mô tả"} ({(diagnosis.muc_do_khang_dinh && MUC_DO_VI[diagnosis.muc_do_khang_dinh]) || diagnosis.muc_do_khang_dinh || "chưa rõ mức độ"})</li>)}</ul></div>}
+          {(extraction.draft.phieu_kham.co_thuoc_dang_dung || extraction.draft.phieu_kham.thuoc_dang_dung.length > 0) && <div><h4 className="font-medium">Thuốc đang dùng</h4>{extraction.draft.phieu_kham.thuoc_dang_dung.length ? <ul className="list-disc space-y-1 pl-5">{extraction.draft.phieu_kham.thuoc_dang_dung.map((medication, index) => <li key={index}>{[medication.ten, medication.ham_luong, medication.cach_dung, medication.trang_thai ? (TRANG_THAI_THUOC_VI[medication.trang_thai] ?? medication.trang_thai) : null].filter(Boolean).join(" · ") || "Thiếu chi tiết"}</li>)}</ul> : <p>Được nhắc đến nhưng chưa có chi tiết.</p>}</div>}
+          {extraction.draft.phieu_kham.di_ung.trang_thai !== "chua_de_cap" && <p><span className="font-medium">Dị ứng:</span> {[TRANG_THAI_DI_UNG_VI[extraction.draft.phieu_kham.di_ung.trang_thai] ?? extraction.draft.phieu_kham.di_ung.trang_thai, ...extraction.draft.phieu_kham.di_ung.loai, extraction.draft.phieu_kham.di_ung.mo_ta].filter(Boolean).join(" · ")}</p>}
           {extraction.draft.can_xem_lai.length > 0 && <div><h4 className="font-medium">Cần xem lại</h4><ul className="list-disc space-y-1 pl-5">{extraction.draft.can_xem_lai.map((issue, index) => <li key={`${issue.field_path}-${index}`}>{issue.mo_ta}</li>)}</ul></div>}
           {extraction.draft.bang_chung.length > 0 && <details><summary className="cursor-pointer font-medium">Bằng chứng trích từ nội dung đã lọc</summary><ul className="mt-1 list-disc space-y-1 pl-5">{extraction.draft.bang_chung.map((evidence, index) => <li key={`${evidence.field_path}-${index}`}><span className="text-ef-phu">{evidence.field_path}: </span>“{evidence.trich_doan}”</li>)}</ul></details>}
           <p className="text-xs text-ef-phu">Đơn thuốc không được tạo tự động; bác sĩ kê toa riêng.</p>

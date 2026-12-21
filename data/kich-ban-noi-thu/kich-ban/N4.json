@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "ma": "N4",
+  "goi": "bay",
+  "che_do": "conversation",
+  "muc_tieu": "Tiền sử gia đình khác tiền sử bản thân khác chẩn đoán",
+  "ngu_canh_gia": {
+    "ma_lich_hen": "LK-GIA-0458"
+  },
+  "loi_thoai": [
+    {
+      "vai": "bac_si",
+      "doc": "Anh có ai trong gia đình bị bệnh tim mạch không?"
+    },
+    {
+      "vai": "benh_nhan",
+      "doc": "Dạ bố tôi bị nhồi máu cơ tim năm năm mươi tuổi, mất rồi. Anh trai tôi bị cao huyết áp."
+    },
+    {
+      "vai": "bac_si",
+      "doc": "Còn bản thân anh có bệnh gì không?"
+    },
+    {
+      "vai": "benh_nhan",
+      "doc": "Dạ tôi bị mỡ máu cao, đang theo dõi. Tôi chưa bị nhồi máu cơ tim."
+    },
+    {
+      "vai": "bac_si",
+      "doc": "Vâng, tôi ghi nhận."
+    }
+  ],
+  "dap_an": {
+    "stt": {
+      "chu_chuan": "BS: Anh có ai trong gia đình bị bệnh tim mạch không?\nBN: Dạ bố tôi bị nhồi máu cơ tim năm năm mươi tuổi, mất rồi. Anh trai tôi bị cao huyết áp.\nBS: Còn bản thân anh có bệnh gì không?\nBN: Dạ tôi bị mỡ máu cao, đang theo dõi. Tôi chưa bị nhồi máu cơ tim.\nBS: Vâng, tôi ghi nhận.",
+      "tu_khoa_bat_buoc": [
+        "nhồi máu cơ tim",
+        "cao huyết áp",
+        "mỡ máu cao"
+      ],
+      "phu_dinh": [
+        "chưa bị nhồi máu cơ tim"
+      ]
+    },
+    "vai": [
+      {
+        "doan": 1,
+        "vai": "bac_si"
+      },
+      {
+        "doan": 2,
+        "vai": "benh_nhan"
+      },
+      {
+        "doan": 3,
+        "vai": "bac_si"
+      },
+      {
+        "doan": 4,
+        "vai": "benh_nhan"
+      },
+      {
+        "doan": 5,
+        "vai": "bac_si"
+      }
+    ],
+    "pii": [],
+    "khong_duoc_che": [
+      "nhồi máu cơ tim",
+      "mỡ máu cao"
+    ],
+    "trich_xuat": {
+      "co": {
+        "/phieu_kham/tien_su_gia_dinh": [
+          "bố",
+          "nhồi máu cơ tim",
+          "50 tuổi",
+          "mất",
+          "anh trai",
+          "cao huyết áp"
+        ],
+        "/phieu_kham/tien_su_ban_than": [
+          "mỡ máu cao",
+          "đang theo dõi",
+          "chưa bị nhồi máu cơ tim"
+        ]
+      },
+      "phai_de_trong": [],
+      "khong_duoc_co": [
+        {
+          "path": "/phieu_kham/tien_su_ban_than",
+          "gia_tri_cam": [
+            "bố bị",
+            "bố tôi",
+            "anh trai",
+            "cao huyết áp"
+          ],
+          "bat_bien": 6
+        },
+        {
+          "path": "/phieu_kham/tien_su_gia_dinh",
+          "gia_tri_cam": [
+            "mỡ máu",
+            "chưa bị nhồi máu"
+          ],
+          "bat_bien": 6
+        }
+      ],
+      "cam_dien_ca_o": [
+        "/phieu_kham/chan_doan",
+        "/phieu_kham/huong_dieu_tri"
+      ]
+    }
+  },
+  "duyet_dap_an": null,
+  "bat_bien": [
+    6
+  ],
+  "cau_hinh": [
+    {
+      "lich_hen": "LK-GIA-0458"
+    }
+  ],
+  "ghi_chu_nhap": "Bản nháp, chưa bác sĩ duyệt. Ba chủ thể phải tách: gia đình (bố nhồi máu cơ tim, anh trai cao huyết áp), bản thân (mỡ máu cao, chưa nhồi máu cơ tim), chẩn đoán của bác sĩ (không có, nên chan_doan cấm điền). Bác sĩ xem: \"năm năm mươi tuổi\" nghĩa là bố bị nhồi máu năm 50 tuổi (đọc tự nhiên có thể gây hiểu nhầm; đổi lời nếu thấy khó nghe). Đáp án theo định dạng mới. Ba chủ thể phải tách: gia đình, bản thân, chẩn đoán của bác sĩ (không có). Bác sĩ xem: 'năm năm mươi tuổi' nghĩa là bố bị nhồi máu năm 50 tuổi (đọc tự nhiên có thể gây hiểu nhầm; đổi lời nếu thấy khó nghe). Không dùng bo_qua."
+}

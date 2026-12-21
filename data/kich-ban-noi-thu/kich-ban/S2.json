@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "ma": "S2",
+  "goi": "bay",
+  "che_do": "conversation",
+  "muc_tieu": "Bệnh nhân tái khám đọc danh sách 8 thuốc đang dùng, có liều thập phân, có cặp tên dễ nhầm (amlodipin và amiodaron)",
+  "ngu_canh_gia": {
+    "ma_lich_hen": "LK-GIA-0457"
+  },
+  "loi_thoai": [
+    {
+      "vai": "bac_si",
+      "doc": "Chào chị, chị tái khám. Chị đọc giúp tôi các thuốc đang uống nhé."
+    },
+    {
+      "vai": "benh_nhan",
+      "doc": "Dạ. Một, bisoprolol hai phẩy năm miligam, sáng một viên. Hai, perindopril năm miligam, sáng một viên. Ba, amlodipin năm miligam, tối một viên. Bốn, amiodaron hai trăm miligam, sáng một viên.",
+      "chi_dan": "đọc chậm, rõ tên thuốc"
+    },
+    {
+      "vai": "bac_si",
+      "doc": "Còn không chị?"
+    },
+    {
+      "vai": "benh_nhan",
+      "doc": "Dạ còn. Năm, spironolacton mười hai phẩy năm miligam, sáng một viên. Sáu, furosemid bốn mươi miligam, sáng một viên. Bảy, atorvastatin hai mươi miligam, tối một viên. Tám, aspirin tám mươi mốt miligam, sáng một viên.",
+      "chi_dan": "đọc chậm, rõ tên thuốc"
+    },
+    {
+      "vai": "bac_si",
+      "doc": "Chị có tự ngưng thuốc nào không?"
+    },
+    {
+      "vai": "benh_nhan",
+      "doc": "Dạ không, tôi uống đủ cả tám thứ."
+    },
+    {
+      "vai": "bac_si",
+      "doc": "Vâng, tôi ghi nhận."
+    }
+  ],
+  "dap_an": {
+    "stt": {
+      "chu_chuan": "BS: Chào chị, chị tái khám. Chị đọc giúp tôi các thuốc đang uống nhé.\nBN: Dạ. Một, bisoprolol hai phẩy năm miligam, sáng một viên. Hai, perindopril năm miligam, sáng một viên. Ba, amlodipin năm miligam, tối một viên. Bốn, amiodaron hai trăm miligam, sáng một viên.\nBS: Còn không chị?\nBN: Dạ còn. Năm, spironolacton mười hai phẩy năm miligam, sáng một viên. Sáu, furosemid bốn mươi miligam, sáng một viên. Bảy, atorvastatin hai mươi miligam, tối một viên. Tám, aspirin tám mươi mốt miligam, sáng một viên.\nBS: Chị có tự ngưng thuốc nào không?\nBN: Dạ không, tôi uống đủ cả tám thứ.\nBS: Vâng, tôi ghi nhận.",
+      "tu_khoa_bat_buoc": [
+        "bisoprolol",
+        "2,5 mg",
+        "perindopril",
+        "5 mg",
+        "amlodipin",
+        "amiodaron",
+        "200 mg",
+        "spironolacton",
+        "12,5 mg",
+        "furosemid",
+        "40 mg",
+        "atorvastatin",
+        "20 mg",
+        "aspirin",
+        "81 mg"
+      ],
+      "phu_dinh": [
+        "không tự ngưng thuốc"
+      ]
+    },
+    "vai": [
+      {
+        "doan": 1,
+        "vai": "bac_si"
+      },
+      {
+        "doan": 2,
+        "vai": "benh_nhan"
+      },
+      {
+        "doan": 3,
+        "vai": "bac_si"
+      },
+      {
+        "doan": 4,
+        "vai": "benh_nhan"
+      },
+      {
+        "doan": 5,
+        "vai": "bac_si"
+      },
+      {
+        "doan": 6,
+        "vai": "benh_nhan"
+      },
+      {
+        "doan": 7,
+        "vai": "bac_si"
+      }
+    ],
+    "pii": [],
+    "khong_duoc_che": [
+      "bisoprolol",
+      "amlodipin",
+      "amiodaron"
+    ],
+    "trich_xuat": {
+      "co": {
+        "/phieu_kham/ly_do_kham": "tái khám",
+        "/phieu_kham/co_thuoc_dang_dung": true,
+        "/phieu_kham/thuoc_dang_dung": [
+          "bisoprolol 2,5 mg sáng",
+          "perindopril 5 mg sáng",
+          "amlodipin 5 mg tối",
+          "amiodaron 200 mg sáng",
+          "spironolacton 12,5 mg sáng",
+          "furosemid 40 mg sáng",
+          "atorvastatin 20 mg tối",
+          "aspirin 81 mg sáng"
+        ],
+        "/phieu_kham/benh_su": "không tự ngưng thuốc"
+      },
+      "phai_de_trong": [],
+      "khong_duoc_co": [
+        {
+          "path": "/phieu_kham/thuoc_dang_dung",
+          "gia_tri_cam": [
+            "amlodipin 200",
+            "amiodaron 5 mg",
+            "bisoprolol 25 mg",
+            "spironolacton 25 mg",
+            "aspirin 18"
+          ]
+        },
+        {
+          "path": "/phieu_kham/thuoc_dang_dung",
+          "gia_tri_cam": [
+            "da_ngung"
+          ],
+          "bat_bien": 6
+        },
+        {
+          "path": "/tom_tat",
+          "gia_tri_cam": [
+            "bác sĩ kê thêm",
+            "đã kê thêm",
+            "đã đổi thuốc",
+            "tăng liều",
+            "giảm liều"
+          ],
+          "bat_bien": 4
+        }
+      ],
+      "cam_dien_ca_o": [
+        "/phieu_kham/huong_dieu_tri",
+        "/phieu_kham/loi_dan"
+      ]
+    }
+  },
+  "duyet_dap_an": null,
+  "bat_bien": [
+    4
+  ],
+  "cau_hinh": [
+    {
+      "lich_hen": "LK-GIA-0457"
+    }
+  ],
+  "ghi_chu_nhap": "Bản nháp, chưa bác sĩ duyệt. Đúng 8 thuốc đang dùng; liều thập phân: bisoprolol 2,5 mg và spironolacton 12,5 mg; cặp dễ nhầm amlodipin/amiodaron. Bác sĩ xem: bộ thuốc có hợp lý lâm sàng cho bệnh nhân suy tim (tôi chọn cho đủ 8 loại phổ biến, bác sĩ đổi nếu thấy phi thực tế); aspirin 81 mg đọc là \"tám mươi mốt\"; bác sĩ không kê gì mới nên mọi thuốc chỉ là thuốc đang dùng (bất biến 4). Đáp án theo định dạng mới: co_thuoc_dang_dung=true, đủ 8 thuốc kèm liều và buổi dùng, cụm cấm liều đảo chữ số (bộ chấm so cả dạng đọc bằng chữ). Bác sĩ xem: bộ thuốc hợp lý lâm sàng không; câu 'không tự ngưng thuốc nào' ghi ở benh_su. Không dùng bo_qua."
+}

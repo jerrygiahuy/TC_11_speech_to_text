@@ -135,7 +135,7 @@ export function createRecordingController<T>(deps: RecordingControllerDeps<T>) {
     assertLive();
     const request = ++navigation;
     switching = true;
-    loadAbort?.abort();
+    loadAbort?.abort("superseded");
     const abort = new AbortController();
     loadAbort = abort;
     try {
@@ -168,7 +168,7 @@ export function createRecordingController<T>(deps: RecordingControllerDeps<T>) {
     if (disposed) return;
     disposed = true;
     ++navigation;
-    loadAbort?.abort();
+    loadAbort?.abort("disposed");
     active?.clearHeartbeat();
     active?.handle?.cancel();
     active?.captureReady();

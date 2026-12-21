@@ -314,3 +314,10 @@ test("nhac_chi_dinh: 'không chỉ định' không sinh cờ nhắc chỉ địn
   assert.equal(nhac("Hướng điều trị: chưa chỉ định thêm xét nghiệm."), 0);
   assert.equal(nhac("Hướng điều trị: chỉ định thêm xét nghiệm máu."), 1);
 });
+
+test("muc co nhan lien tiep giu nguyen dau cau o cuoi trich doan de qua kiem tra bang chung", () => {
+  const transcript = bacSiNoi("Khám tim phổi: tiếng T1, T2 đều rõ, không âm thổi. Chẩn đoán ban đầu tăng huyết áp vô căn.");
+  const draft = mockClinicalExtraction(transcript);
+  assert.equal(draft.phieu_kham.kham_tim_mach_ho_hap, "tiếng T1, T2 đều rõ, không âm thổi.");
+  assert.doesNotThrow(() => validateClinicalExtraction(draft, transcript));
+});

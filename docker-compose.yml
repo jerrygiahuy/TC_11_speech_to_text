@@ -1,0 +1,60 @@
+services:
+  stt-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.stt
+    container_name: cardionote-stt
+    restart: unless-stopped
+    environment:
+      - PYTHONUTF8=1
+      - HF_HUB_OFFLINE=1
+      - DENOISE_EXECUTABLE=/opt/denoise/deep-filter
+      - TEMP=/app/.tmp
+      - TMP=/app/.tmp
+    volumes:
+      - ./models:/app/models:ro
+      - ./data/giong-bac-si:/app/data/giong-bac-si
+    ports:
+      - "127.0.0.1:8765:8765"
+
+  web-app:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    container_name: cardionote-web
+    restart: unless-stopped
+    depends_on:
+      - stt-service
+    env_file:
+      - .env.local
+    environment:
+      - STT_BACKEND_URL=http://stt-service:8765
+      - NODE_ENV=production
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config:ro
+    ports:
+      - "3000:3000"
+
+  # Bat HTTPS tu dong khi deploy VPS co ten mien:
+  # DOMAIN_NAME=cardionote.yourdomain.com docker compose --profile https up -d
+  caddy:
+    image: caddy:2-alpine
+    container_name: cardionote-proxy
+    profiles: ["https"]
+    restart: unless-stopped
+    depends_on:
+      - web-app
+    environment:
+      - DOMAIN_NAME=${DOMAIN_NAME:-localhost}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

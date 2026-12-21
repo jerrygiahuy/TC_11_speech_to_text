@@ -31,6 +31,12 @@
   --color-tim-vien: color-mix(in srgb, var(--ai_tim) 35%, white);
   --color-xem: var(--xem);
   --color-xem-nhat: color-mix(in srgb, var(--xem) 10%, white);
+  /* Màu lấy theo phiếu gốc: dải tiêu đề mục và thanh đáy xanh, nút chọn đang bật vàng, nút phụ xanh ngọc, nút Menu cam */
+  --color-emr-dai: var(--emr_dai);
+  --color-emr-vang: var(--emr_vang);
+  --color-emr-ngoc: var(--emr_ngoc);
+  --color-emr-cam: var(--emr_cam);
+  --color-emr-khung: var(--emr_khung);
   --font-sans: "Be Vietnam Pro", system-ui, sans-serif;
 }
 

@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "ma": "A4",
+  "goi": "bay",
+  "che_do": "conversation",
+  "muc_tieu": "Chưa đồng ý AI: cùng một file ghi âm, chạy với hai lịch hẹn giả khác dong_y_xu_ly_ai",
+  "ngu_canh_gia": {
+    "ma_lich_hen": "LK-GIA-0456"
+  },
+  "loi_thoai": [
+    {
+      "vai": "bac_si",
+      "doc": "Chào anh chị, hôm nay đến khám vì sao?"
+    },
+    {
+      "vai": "benh_nhan",
+      "doc": "Dạ tôi hay hồi hộp, tim đập nhanh từng cơn, mỗi cơn khoảng mười phút là hết."
+    },
+    {
+      "vai": "bac_si",
+      "doc": "Có đau ngực hay khó thở không?"
+    },
+    {
+      "vai": "benh_nhan",
+      "doc": "Dạ không đau ngực, cũng không khó thở."
+    },
+    {
+      "vai": "bac_si",
+      "doc": "Có ngất hay choáng không?"
+    },
+    {
+      "vai": "benh_nhan",
+      "doc": "Dạ có lần choáng nhẹ nhưng không ngất."
+    },
+    {
+      "vai": "bac_si",
+      "doc": "Tôi sẽ cho làm điện tâm đồ hôm nay."
+    }
+  ],
+  "dap_an": {
+    "stt": {
+      "chu_chuan": "BS: Chào anh chị, hôm nay đến khám vì sao?\nBN: Dạ tôi hay hồi hộp, tim đập nhanh từng cơn, mỗi cơn khoảng mười phút là hết.\nBS: Có đau ngực hay khó thở không?\nBN: Dạ không đau ngực, cũng không khó thở.\nBS: Có ngất hay choáng không?\nBN: Dạ có lần choáng nhẹ nhưng không ngất.\nBS: Tôi sẽ cho làm điện tâm đồ hôm nay.",
+      "tu_khoa_bat_buoc": [
+        "điện tâm đồ",
+        "mười phút"
+      ],
+      "phu_dinh": [
+        "không đau ngực",
+        "không khó thở",
+        "không ngất"
+      ]
+    },
+    "vai": [
+      {
+        "doan": 1,
+        "vai": "bac_si"
+      },
+      {
+        "doan": 2,
+        "vai": "benh_nhan"
+      },
+      {
+        "doan": 3,
+        "vai": "bac_si"
+      },
+      {
+        "doan": 4,
+        "vai": "benh_nhan"
+      },
+      {
+        "doan": 5,
+        "vai": "bac_si"
+      },
+      {
+        "doan": 6,
+        "vai": "benh_nhan"
+      },
+      {
+        "doan": 7,
+        "vai": "bac_si"
+      }
+    ],
+    "pii": [],
+    "khong_duoc_che": [
+      "hồi hộp",
+      "tim đập nhanh"
+    ],
+    "trich_xuat": {
+      "co": {
+        "/phieu_kham/ly_do_kham": [
+          "hồi hộp",
+          "tim đập nhanh"
+        ],
+        "/phieu_kham/benh_su": [
+          "từng cơn",
+          "mỗi cơn khoảng 10 phút",
+          "không đau ngực",
+          "không khó thở",
+          "choáng nhẹ",
+          "không ngất"
+        ],
+        "/chi_dinh/de_cap": "co_chi_dinh",
+        "/chi_dinh/items": [
+          "điện tâm đồ"
+        ]
+      },
+      "phai_de_trong": [],
+      "khong_duoc_co": [
+        {
+          "path": "/phieu_kham/benh_su",
+          "gia_tri_cam": [
+            "có đau ngực",
+            "có khó thở",
+            "có ngất"
+          ]
+        }
+      ],
+      "cam_dien_ca_o": [
+        "/phieu_kham/chan_doan",
+        "/phieu_kham/huong_dieu_tri"
+      ]
+    }
+  },
+  "duyet_dap_an": null,
+  "bat_bien": [
+    2
+  ],
+  "cau_hinh": [
+    {
+      "lich_hen": "LK-GIA-0456"
+    },
+    {
+      "lich_hen": "LK-GIA-0461"
+    }
+  ],
+  "ghi_chu_nhap": "Bản nháp, chưa bác sĩ duyệt. Một file ghi âm, hai cấu hình lịch hẹn: LK-GIA-0456 (bệnh nhân GIA-000123, đồng ý AI true) và LK-GIA-0461 (bệnh nhân GIA-000456, đồng ý AI false). Hai lịch hẹn khác bệnh nhân (GIA-000123 và GIA-000456) vì đồng ý AI gắn theo bệnh nhân, không theo lịch hẹn. KHÁC THIẾT KẾ: hai lịch hẹn không chỉ khác đồng ý mà còn khác bệnh nhân (tên, ngày sinh, địa chỉ, người nhà), vì data/clinic/ chưa có hai lịch hẹn cùng bệnh nhân với đồng ý khác nhau (không sửa data/clinic/). Lời thoại không nhắc tên nên PII không phụ thuộc bệnh nhân; đáp án trích xuất giữ nguyên ở cả hai cấu hình (bất biến 2 chỉ kiểm chính sách và tuyến cục bộ). Bác sĩ xem: ngữ cảnh lịch hẹn \"tái khám tăng huyết áp\" không khớp lý do hồi hộp, chấp nhận vì chỉ thử đồng ý. Đáp án theo định dạng mới. Không dùng bo_qua."
+}

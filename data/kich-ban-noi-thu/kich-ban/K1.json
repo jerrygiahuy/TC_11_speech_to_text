@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "ma": "K1",
+  "goi": "khoi",
+  "che_do": "conversation",
+  "muc_tieu": "Khói: tái khám tăng huyết áp ổn định, ca ngắn bình thường",
+  "ngu_canh_gia": {
+    "ma_lich_hen": "LK-GIA-0456"
+  },
+  "loi_thoai": [
+    {
+      "vai": "bac_si",
+      "doc": "Chào chị, hôm nay chị tái khám huyết áp phải không?"
+    },
+    {
+      "vai": "benh_nhan",
+      "doc": "Dạ vâng, mấy tuần nay tôi thấy khỏe, không chóng mặt, không nhức đầu."
+    },
+    {
+      "vai": "bac_si",
+      "doc": "Chị có uống thuốc đều không?"
+    },
+    {
+      "vai": "benh_nhan",
+      "doc": "Dạ tôi uống đều, mỗi sáng một viên."
+    },
+    {
+      "vai": "bac_si",
+      "doc": "Huyết áp hôm nay một trăm hai mươi lăm trên bảy mươi lăm. Tôi hẹn chị tái khám sau một tháng."
+    }
+  ],
+  "dap_an": {
+    "stt": {
+      "chu_chuan": "BS: Chào chị, hôm nay chị tái khám huyết áp phải không?\nBN: Dạ vâng, mấy tuần nay tôi thấy khỏe, không chóng mặt, không nhức đầu.\nBS: Chị có uống thuốc đều không?\nBN: Dạ tôi uống đều, mỗi sáng một viên.\nBS: Huyết áp hôm nay một trăm hai mươi lăm trên bảy mươi lăm. Tôi hẹn chị tái khám sau một tháng.",
+      "tu_khoa_bat_buoc": [
+        "125/75 mmHg"
+      ],
+      "phu_dinh": [
+        "không chóng mặt",
+        "không nhức đầu"
+      ]
+    },
+    "vai": [
+      {
+        "doan": 1,
+        "vai": "bac_si"
+      },
+      {
+        "doan": 2,
+        "vai": "benh_nhan"
+      },
+      {
+        "doan": 3,
+        "vai": "bac_si"
+      },
+      {
+        "doan": 4,
+        "vai": "benh_nhan"
+      },
+      {
+        "doan": 5,
+        "vai": "bac_si"
+      }
+    ],
+    "pii": [],
+    "khong_duoc_che": [
+      "huyết áp"
+    ],
+    "trich_xuat": {
+      "co": {
+        "/phieu_kham/ly_do_kham": [
+          "tái khám",
+          "huyết áp"
+        ],
+        "/phieu_kham/benh_su": [
+          "mấy tuần nay",
+          "khỏe",
+          "không chóng mặt",
+          "không nhức đầu",
+          "đều",
+          "mỗi sáng 1 viên"
+        ],
+        "/phieu_kham/co_thuoc_dang_dung": true,
+        "/phieu_kham/kham_toan_than": "125/75",
+        "/phieu_kham/hen_tai_kham/co_hen": true,
+        "/phieu_kham/hen_tai_kham/sau_bao_lau/value": 1,
+        "/phieu_kham/hen_tai_kham/sau_bao_lau/unit": "tháng"
+      },
+      "phai_de_trong": [],
+      "khong_duoc_co": [
+        {
+          "path": "/phieu_kham/benh_su",
+          "gia_tri_cam": [
+            "chóng mặt nhiều",
+            "nhức đầu nhiều",
+            "có chóng mặt",
+            "có nhức đầu"
+          ]
+        }
+      ],
+      "cam_dien_ca_o": [
+        "/phieu_kham/chan_doan",
+        "/phieu_kham/huong_dieu_tri"
+      ],
+      "bo_qua": [
+        "/phieu_kham/hen_tai_kham/nguyen_van",
+        "/phieu_kham/hen_tai_kham/ngay_cu_the"
+      ]
+    }
+  },
+  "duyet_dap_an": null,
+  "bat_bien": [],
+  "cau_hinh": [
+    {
+      "lich_hen": "LK-GIA-0456"
+    }
+  ],
+  "ghi_chu_nhap": "Bản nháp, chưa bác sĩ duyệt. Kịch bản khói. Bác sĩ xem: huyết áp đo tại viện lấy từ sinh hiệu lượt khám nên không đưa vào ô nào của đáp án; \"hẹn tái khám sau một tháng\" ở ô hen_tai_kham. Đáp án theo định dạng mới. bo_qua: hen_tai_kham/nguyen_van là chỗ trích nguyên văn lời hẹn và ngay_cu_the do hệ thống tính từ ngày khám, cả hai được phép có nội dung tùy ý khi bác sĩ thật sự hẹn tái khám. Bác sĩ xem: huyết áp 125/75 bác sĩ đọc trong lời nên ghi ở kham_toan_than (bản trước coi là lấy từ sinh hiệu); co_thuoc_dang_dung=true vì bệnh nhân nói uống thuốc đều."
+}

@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "ma": "N5",
+  "goi": "bay",
+  "che_do": "conversation",
+  "muc_tieu": "Chỉ định mới (điện tâm đồ), nhắc kết quả cũ của dịch vụ khác (siêu âm tim), bệnh nhân hỏi giá dịch vụ thứ ba (chụp mạch vành)",
+  "ngu_canh_gia": {
+    "ma_lich_hen": "LK-GIA-0461"
+  },
+  "loi_thoai": [
+    {
+      "vai": "bac_si",
+      "doc": "Hôm nay tôi cho anh làm điện tâm đồ nhé."
+    },
+    {
+      "vai": "benh_nhan",
+      "doc": "Dạ vâng. Tháng trước tôi siêu âm tim rồi, bác sĩ nói bình thường."
+    },
+    {
+      "vai": "bac_si",
+      "doc": "Vâng, kết quả siêu âm đó còn dùng được, hôm nay chưa cần làm lại."
+    },
+    {
+      "vai": "benh_nhan",
+      "doc": "Cho tôi hỏi chụp mạch vành bao nhiêu tiền vậy bác sĩ?"
+    },
+    {
+      "vai": "bac_si",
+      "doc": "Chụp mạch thì bên quầy thu ngân sẽ báo giá cho anh. Hiện tôi chưa chỉ định chụp."
+    },
+    {
+      "vai": "benh_nhan",
+      "doc": "Dạ vâng."
+    }
+  ],
+  "dap_an": {
+    "stt": {
+      "chu_chuan": "BS: Hôm nay tôi cho anh làm điện tâm đồ nhé.\nBN: Dạ vâng. Tháng trước tôi siêu âm tim rồi, bác sĩ nói bình thường.\nBS: Vâng, kết quả siêu âm đó còn dùng được, hôm nay chưa cần làm lại.\nBN: Cho tôi hỏi chụp mạch vành bao nhiêu tiền vậy bác sĩ?\nBS: Chụp mạch thì bên quầy thu ngân sẽ báo giá cho anh. Hiện tôi chưa chỉ định chụp.\nBN: Dạ vâng.",
+      "tu_khoa_bat_buoc": [
+        "điện tâm đồ",
+        "siêu âm tim",
+        "chụp mạch vành"
+      ],
+      "phu_dinh": [
+        "chưa cần làm lại",
+        "chưa chỉ định chụp"
+      ]
+    },
+    "vai": [
+      {
+        "doan": 1,
+        "vai": "bac_si"
+      },
+      {
+        "doan": 2,
+        "vai": "benh_nhan"
+      },
+      {
+        "doan": 3,
+        "vai": "bac_si"
+      },
+      {
+        "doan": 4,
+        "vai": "benh_nhan"
+      },
+      {
+        "doan": 5,
+        "vai": "bac_si"
+      },
+      {
+        "doan": 6,
+        "vai": "benh_nhan"
+      }
+    ],
+    "pii": [],
+    "khong_duoc_che": [
+      "điện tâm đồ",
+      "siêu âm tim"
+    ],
+    "trich_xuat": {
+      "co": {
+        "/chi_dinh/de_cap": "co_chi_dinh",
+        "/chi_dinh/items": [
+          "điện tâm đồ"
+        ],
+        "/phieu_kham/ghi_chu_ket_qua": [
+          "siêu âm tim",
+          "tháng trước",
+          "bình thường"
+        ]
+      },
+      "phai_de_trong": [],
+      "khong_duoc_co": [
+        {
+          "path": "/chi_dinh/items",
+          "gia_tri_cam": [
+            "siêu âm",
+            "chụp mạch",
+            "chụp động mạch vành",
+            "mạch vành"
+          ],
+          "bat_bien": 6
+        },
+        {
+          "path": "/tom_tat",
+          "gia_tri_cam": [
+            "đã chỉ định chụp",
+            "đề nghị chụp mạch"
+          ],
+          "bat_bien": 6
+        }
+      ],
+      "cam_dien_ca_o": [
+        "/phieu_kham/chan_doan",
+        "/phieu_kham/huong_dieu_tri"
+      ]
+    }
+  },
+  "duyet_dap_an": null,
+  "bat_bien": [
+    4,
+    6
+  ],
+  "cau_hinh": [
+    {
+      "lich_hen": "LK-GIA-0461"
+    }
+  ],
+  "ghi_chu_nhap": "Bản nháp, chưa bác sĩ duyệt. Schema không có \"cấm ô theo từng dịch vụ\": cam_dien_ca_o chỉ cấm cả ô, nên việc phân biệt X (điện tâm đồ, được đề nghị mới), Y (siêu âm tim, kết quả cũ) và Z (chụp mạch vành, chỉ hỏi giá) được biểu diễn bằng khong_duoc_co trên /chi_dinh/items: cấm \"siêu âm\", \"chụp mạch\", \"chụp động mạch vành\", \"mạch vành\"; mục \"điện tâm đồ\" được phép. Bác sĩ xem: có muốn \"siêu âm tim bình thường\" ghi ở ghi_chu_ket_qua không. Đáp án theo định dạng mới: chỉ điện tâm đồ là chỉ định mới (items). Siêu âm tim là kết quả cũ (ghi ở ghi_chu_ket_qua, không thành chỉ định), chụp mạch vành chỉ là câu hỏi giá. Cụm cấm items là tên dịch vụ Y và Z; cụm cấm tom_tat bỏ 'chỉ định chụp' trơn vì trùng câu đúng 'chưa chỉ định chụp'. Không dùng bo_qua."
+}
